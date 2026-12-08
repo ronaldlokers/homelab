@@ -14,15 +14,29 @@ patches:
       name: cloudnative-pg
   - patch: |
       - op: add
-        path: /spec/values/webhook
+        path: /spec/postRenderers
         value:
-          # staging's k3d VM has thin CPU headroom; the chart's 1s probe
-          # timeout flaps the operator under contention, which has repeatedly
-          # wedged Cluster reconciliation ("closed pool" plugin errors).
-          livenessProbe:
-            timeoutSeconds: 5
-          readinessProbe:
-            timeoutSeconds: 5
+          # The chart's own values only template initialDelaySeconds for these
+          # probes - timeoutSeconds isn't exposed, so it's stuck at Kubernetes'
+          # 1s default. Staging's k3d VM has thin CPU headroom; that 1s timeout
+          # flaps the operator under contention, which has repeatedly wedged
+          # Cluster reconciliation ("closed pool" plugin errors). Patch the
+          # rendered Deployment directly since Helm values can't reach this.
+          - kustomize:
+              patches:
+                - target:
+                    kind: Deployment
+                    name: cloudnative-pg
+                  patch: |
+                    - op: add
+                      path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+                      value: 5
+                    - op: add
+                      path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+                      value: 5
+                    - op: add
+                      path: /spec/template/spec/containers/0/startupProbe/timeoutSeconds
+                      value: 5
     target:
       kind: HelmRelease
       name: cloudnative-pg
