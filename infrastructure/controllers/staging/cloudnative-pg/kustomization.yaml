@@ -12,3 +12,17 @@ patches:
     target:
       kind: HelmRelease
       name: cloudnative-pg
+  - patch: |
+      - op: add
+        path: /spec/values/webhook
+        value:
+          # staging's k3d VM has thin CPU headroom; the chart's 1s probe
+          # timeout flaps the operator under contention, which has repeatedly
+          # wedged Cluster reconciliation ("closed pool" plugin errors).
+          livenessProbe:
+            timeoutSeconds: 5
+          readinessProbe:
+            timeoutSeconds: 5
+    target:
+      kind: HelmRelease
+      name: cloudnative-pg
