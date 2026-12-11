@@ -33,6 +33,33 @@ A **runbook** is an action-oriented guide for handling specific incidents. Unlik
 
 ### Infrastructure Issues
 
+- [**k3s Node Certificates Approaching Expiry**](k3s-certificate-rotation.md)
+  - **Symptoms**: `CertificateExpirationWarning` events; nothing broken yet
+  - **Severity**: Medium
+  - **Time to Fix**: 15 minutes for all three nodes
+
+- [**Upgrade Campfire**](campfire-upgrade.md)
+  - **Symptoms**: Planned upgrade; or a pod stuck in `CrashLoopBackOff` after one
+  - **Severity**: Planned change with a one-way step
+  - **Time to Fix**: 10 minutes, ~1 minute of downtime
+  - **Note**: Whether the release contains migrations decides whether rollback
+    is a re-pin or a restore. Check before upgrading.
+
+- [**Bring Squirrel Up**](squirrel.md)
+  - **Symptoms**: First deploy; or no 🐿️ in the room; or captures landing on the
+    spool but never reaching Postgres
+  - **Severity**: Planned change with two manual steps
+  - **Time to Fix**: 15 minutes, most of it in Campfire's admin UI
+  - **Note**: `CAMPFIRE_CONVERSATION_ID` must name a *direct* room. The webhook
+    payload carries no room-type field, so nothing in the code can verify it.
+
+- [**Restore a SQLite App from a Longhorn Backup**](sqlite-app-restore-from-longhorn-backup.md)
+  - **Symptoms**: Lost or corrupt state for Campfire, Fizzy or linkding — or a drill
+  - **Severity**: Varies
+  - **Time to Fix**: 15 minutes, measured
+  - **Note**: The `-wal` file carries the most recent writes; copying only the
+    `.sqlite3` loses them silently
+
 - [**inotify Limits Exhausted**](inotify-limits-exhausted.md)
   - **Symptoms**: Pods crash with "too many open files"
   - **Severity**: High
@@ -71,6 +98,12 @@ A **runbook** is an action-oriented guide for handling specific incidents. Unlik
   - **Severity**: Medium (a standing privilege-escalation path, not an outage)
   - **Time to Fix**: ~10 minutes per database, one app at a time
   - **Warning**: `REASSIGN OWNED` is the obvious command and hands away every database. Order of steps is load-bearing
+
+- [**Stand Up a New App Database**](postgres-new-app-database.md)
+  - **Symptoms**: not an incident — a planned addition; or `PostgreSQLDatabaseNotIsolated` firing minutes after one
+  - **Severity**: Medium (an isolation gap, not an outage)
+  - **Time to Fix**: ~10 minutes, six declarative steps and one that is not
+  - **Warning**: CloudNativePG reports `applied: true` with `PUBLIC` still able to connect. The revoke is manual and nothing upstream of it says so
 
 - [**PostgreSQL Replica NetworkPolicy Dataplane Sync**](postgres-replica-networkpolicy-dataplane-sync.md)
   - **Symptoms**: Reprovisioned CNPG replica crash-loops with "connection refused" to the K8s API despite correct-looking NetworkPolicy config

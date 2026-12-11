@@ -1,28 +1,136 @@
+# prometheus-operator flattens every AlertmanagerConfig into Alertmanager's one
+# global receiver list, naming each receiver
+# `<namespace>/<AlertmanagerConfig name>/<receiver name>`. So this resource's
+# name is not private: it shows up in `amtool config routes test` output and in
+# the generated config.
+#
+# Named `ntfy-config` until 2026-08-11, long after the receiver stopped being
+# ntfy, which made that output read `monitoring/ntfy-config/campfire`.
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: AlertmanagerConfig
 metadata:
-  name: ntfy-config
+  name: campfire-config
   namespace: monitoring
 spec:
   route:
     groupBy: ['alertname', 'cluster', 'service']
     groupWait: 10s
-    groupInterval: 10s
+    # Upstream default. Was 10s, which is how long Alertmanager waits before
+    # notifying again about a group that has CHANGED — so one alert joining or
+    # leaving a group produced another notification ten seconds later. That is
+    # most of why the alert feed read as a stream rather than a set of events: a
+    # single flapping alert can notify every ten seconds indefinitely.
+    #
+    # No destination can replace a delivered notification when an alert
+    # resolves: ntfy's update needs a per-message ID header and webhook_config
+    # sends a static URL, and Campfire's bot API is create-only. Notifications
+    # only ever accumulate, so sending fewer of them is the fixable part.
+    groupInterval: 5m
     repeatInterval: 12h
-    receiver: 'ntfy'
+    receiver: 'campfire'
+    # InfoInhibitor is not an alert about anything. It fires so the inhibit_rule
+    # further down the generated config can use it as a source to suppress
+    # severity=info alerts, and the chart expects it to notify nobody.
+    #
+    # It reached the room anyway, 13 times. `alertmanagerConfigMatcherStrategy:
+    # type: None` (see release.yaml, and it is needed) leaves this route without
+    # matchers, so it catches every alert and runs with continue: true. The
+    # chart's own `null` route sits *after* it and only matches Watchdog, so
+    # nothing upstream can drop InfoInhibitor and a later null route cannot
+    # unsend what an earlier route already delivered.
+    #
+    # A child route is the fix: children are evaluated before the parent's
+    # receiver and do not continue, so this terminates.
+    #
+    # Watchdog now leaves the room too, because something finally alerts on its
+    # absence — which is the only thing a deadman switch is for. It used to be
+    # delivered here as a crude proof-of-life, but nothing checked for its
+    # silence, so a message every twelve hours proved the path worked only on
+    # the mornings someone happened to look.
+    #
+    # It goes off-cluster on purpose. Every in-cluster option — Gatus, a
+    # PrometheusRule, a check in the status bot — has to deliver its warning
+    # through the path it is testing, so the one failure it exists to catch is
+    # the one it cannot report.
+    #
+    # repeatInterval here overrides the parent's 12h: that is the detection
+    # window, and half a day of a dead cluster before anything says so is not
+    # a deadman worth having.
+    routes:
+      - receiver: 'blackhole'
+        matchers:
+          - name: alertname
+            matchType: '='
+            value: 'InfoInhibitor'
+      - receiver: 'deadman'
+        repeatInterval: 15m
+        matchers:
+          - name: alertname
+            matchType: '='
+            value: 'Watchdog'
+      # Warnings repeat every other day; criticals keep the parent's 12h.
+      #
+      # Measured over the fourteen days to 2026-08-27, this cluster produced ten
+      # distinct alerts. Two of them accounted for almost all of the traffic, and
+      # neither did so by firing often:
+      #
+      #   KubeJobFailed          11880 minutes  (8¼ days, continuous)
+      #   LonghornBackupFailed    2916 minutes  (~2 days, continuous)
+      #
+      # Both are warnings, and both were stuck rather than frequent —
+      # KubeJobFailed tracks the existence of a failed Job object, so it fired
+      # for over a week because nine dead Jobs sat in the cluster, not because
+      # anything was failing that week. At the parent's 12h that is one alert
+      # arriving sixteen times to say the same thing.
+      #
+      # The ttlSecondsAfterFinished added to every CronJob is the other half of
+      # this: it bounds how long a failed Job can hold its alert on. This bounds
+      # how often you hear about it in the meantime.
+      #
+      # Criticals are deliberately left alone. There are two of them in a
+      # fortnight — PostgreSQLWALArchivingFailing for 88 minutes — and something
+      # that rare has earned the right to repeat.
+      - receiver: 'campfire'
+        repeatInterval: 48h
+        matchers:
+          - name: severity
+            matchType: '='
+            value: 'warning'
   receivers:
-    - name: 'ntfy'
+    # No integrations, so Alertmanager drops anything routed here. Same shape as
+    # the chart's own 'null' receiver, which is not reachable from this route.
+    - name: 'blackhole'
+    # healthchecks.io. Any POST to the ping URL is a ping; the body is ignored,
+    # so Alertmanager's own JSON needs no templating.
+    #
+    # The URL *is* the credential — anyone holding it can ping the check and
+    # mask a real outage — so it lives in a SOPS secret rather than here.
+    #
+    # sendResolved is off deliberately. A resolved Watchdog means Alertmanager
+    # stopped seeing the alert that always fires, which is the failure this
+    # watches for; pinging on it would reset the timer and hide exactly that.
+    - name: 'deadman'
       webhookConfigs:
-        - url: 'http://ntfy.ntfy.svc.cluster.local/alerts?template=alertmanager'
+        - urlSecret:
+            name: alertmanager-deadman
+            key: url
+          sendResolved: false
+    # Campfire only, as of 2026-08-10. Alerts also went to ntfy until then; the
+    # room is readable (HTML, so labels are a list and errors keep their shape),
+    # searchable, and can be replied to, which a broadcast topic cannot.
+    #
+    # What this gives up, deliberately: ntfy delivers through a native iOS app
+    # with priority levels and no presence rules, while Campfire delivers Web
+    # Push to an installed PWA and stays silent about a room that is currently
+    # open. See docs/stack/applications/campfire.md.
+    #
+    # ntfy itself stays deployed — Flux publishes its own events there
+    # (infrastructure/configs/base/flux-alerts), so a Campfire outage still
+    # leaves one working notification path.
+    #
+    # No auth here: the credential is the bot key, and it lives in the bridge's
+    # own Secret rather than being handed to Alertmanager.
+    - name: 'campfire'
+      webhookConfigs:
+        - url: 'http://campfire-alert-bridge.campfire.svc.cluster.local:8080/alerts'
           sendResolved: true
-          # The alerts topic no longer accepts anonymous publishes (#165), so
-          # Alertmanager authenticates as its own account, which holds
-          # write-only on this one topic.
-          httpConfig:
-            basicAuth:
-              username:
-                name: ntfy-publisher
-                key: username
-              password:
-                name: ntfy-publisher
-                key: password

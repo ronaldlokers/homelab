@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: kube-prometheus-stack
-      version: "88.2.0"
+      version: "88.6.5"
       sourceRef:
         kind: HelmRepository
         name: kube-prometheus-stack
@@ -157,9 +157,9 @@ spec:
           # this is the surface used to diagnose an authentik outage.
           auto_login: false
         auth:
-          # Keep the local login form. See above — this is deliberately not
-          # the same choice as mealie, because grafana is where you look when
-          # authentik is the thing that is broken.
+          # Keep the local login form. See above — this is deliberately not the
+          # same choice as the other SSO apps, because grafana is where you look
+          # when authentik is the thing that is broken.
           disable_login_form: false
       ingress:
         enabled: true
@@ -197,3 +197,23 @@ spec:
           url: http://loki-gateway.monitoring.svc.cluster.local:80
           isDefault: false
           editable: false
+        # The long-term instance: speedtest and Longhorn, kept for 400 days
+        # where the default datasource keeps 10. Same metric names in both, so
+        # a panel pointed at the wrong one looks right and simply stops a week
+        # and a half ago — which is why the name says how long it keeps.
+        - name: Prometheus (long-term, 400d)
+          type: prometheus
+          uid: prometheus-speedtest
+          access: proxy
+          url: http://prometheus-speedtest.monitoring.svc.cluster.local:9090
+          isDefault: false
+          editable: false
+        # No Alertmanager datasource here on purpose. The chart provisions one
+        # already — name "Alertmanager", uid "alertmanager", with exactly the
+        # jsonData a silence link needs (implementation: prometheus,
+        # handleGrafanaManagedAlerts: false).
+        #
+        # #450 added a second one under the same name because this file was
+        # read as if it were the whole picture. It is not: it holds overrides,
+        # and the chart's own datasources never appear in it. Check the
+        # rendered kube-prometheus-stack-grafana-datasource ConfigMap instead.

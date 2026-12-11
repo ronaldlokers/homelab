@@ -26,6 +26,15 @@ data:
             href: https://linkding.ronaldlokers.nl
             description: Bookmark manager
 
+    # No widget: homepage ships none for SearXNG, and its /stats page is HTML
+    # rather than an API. A plain link needs no NetworkPolicy, since the browser
+    # navigates rather than this pod.
+    - Search:
+        - SearXNG:
+            icon: searxng.png
+            href: https://searxng.ronaldlokers.nl
+            description: Metasearch — the search box above uses it
+
     - Media:
         - Commafeed:
             icon: commafeed.png
@@ -42,17 +51,6 @@ data:
               version: 2
 
     - Food:
-        - Mealie:
-            icon: mealie.png
-            href: https://mealie.ronaldlokers.nl
-            description: Recipe manager
-            widget:
-              type: mealie
-              url: http://mealie.mealie.svc.cluster.local:9000
-              key: "{{HOMEPAGE_VAR_MEALIE_KEY}}"
-              # v1 asks for groups/statistics; this build serves only
-              # households/statistics.
-              version: 2
         - Tandoor:
             icon: tandoor-recipes.png
             href: https://tandoor.ronaldlokers.nl
@@ -67,6 +65,25 @@ data:
             icon: nightscout.png
             href: https://nightscout.ronaldlokers.nl
             description: CGM remote monitoring
+
+    # Both are Basecamp apps and neither has an entry in dashboard-icons, so
+    # these use Material Design icons instead. `basecamp.png` exists and would
+    # have been the obvious choice for both — which is exactly why it is not
+    # used: two identical icons side by side identify nothing.
+    #
+    # No widgets: homepage ships none for either, and neither exposes a metrics
+    # endpoint one could be built from. Plain links need no NetworkPolicy,
+    # since the browser navigates rather than this pod.
+    - Collaboration:
+        - Campfire:
+            icon: mdi-campfire-#f97316
+            href: https://campfire.ronaldlokers.nl
+            description: Chat — alerts, deploys and Houston
+        - Fizzy:
+            icon: mdi-view-column-#22c55e
+            href: https://fizzy.ronaldlokers.nl
+            description: Kanban — what is wanted and why it was deferred
+
     - DevOps:
         - Grafana:
             icon: grafana.png

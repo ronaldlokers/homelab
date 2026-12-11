@@ -1,0 +1,86 @@
+# The morning briefing: the same checks the bot answers on demand, run once at
+# 07:00 and posted only if there is something to say.
+#
+# Pods carry app: campfire-status-bot deliberately, even from this directory.
+# That label already grants egress to the Kubernetes API
+# (infrastructure/configs/production), to Campfire on :80 and to Prometheus
+# (apps/base/campfire-status-bot/network-policies.yaml), which is exactly what
+# this needs. A label is a policy selector, not an identity; the identity that
+# matters is the ServiceAccount, and that one is its own — see rbac.yaml.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: campfire-morning-briefing
+  namespace: campfire
+spec:
+  # 07:00 local all year rather than a UTC time that drifts an hour with DST.
+  # timeZone reached GA in Kubernetes 1.27 and this cluster runs 1.33; on an
+  # older control plane the field is ignored silently, which would put this an
+  # hour early half the year rather than fail visibly.
+  schedule: "0 7 * * *"
+  timeZone: "Europe/Amsterdam"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # A failed Job object is what keeps KubeJobFailed firing — the alert
+      # tracks the object, not the failure — so this is how long one bad run
+      # keeps alerting. Two days for a daily job: long enough to read the
+      # logs on a weekday evening, short enough not to nag all week.
+      ttlSecondsAfterFinished: 172800
+      # A briefing that arrives twice is worse than one that arrives late, and
+      # a retry storm at 06:00 would be both. One retry, then leave it.
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: campfire-status-bot
+            component: morning-briefing
+        spec:
+          restartPolicy: Never
+          # Its own, not the responder's: see rbac-briefing.yaml.
+          serviceAccountName: campfire-morning-briefing
+          securityContext:
+            runAsNonRoot: true
+            # The image runs as `node` (uid 1000); 65534 has no home in it.
+            runAsUser: 1000
+            runAsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: briefing
+              # Untagged on purpose. Every stringer workload runs the same build, and the
+              # tag that build is lives once, in the cluster overlay's `images:` block —
+              # see apps/production/kustomization.yaml. Five separately-pinned copies is
+              # how the bridge ended up four releases behind the briefing.
+              image: ghcr.io/ronaldlokers/stringer
+              args: ["briefing"]
+              env:
+                # Mentioned only on a briefing that carries problems; a quiet
+                # morning still posts and still does not interrupt.
+                - name: CAMPFIRE_MENTION_SGID
+                  valueFrom:
+                    secretKeyRef:
+                      name: campfire-mention
+                      key: CAMPFIRE_MENTION_SGID
+                # The full bot URL, room and bot key included. The webhook path
+                # the interactive verbs reply on does not exist here: nobody
+                # asked anything, so there is no payload to reply to.
+                - name: CAMPFIRE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: campfire-morning-briefing
+                      key: CAMPFIRE_URL
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  cpu: 200m
+                  memory: 128Mi

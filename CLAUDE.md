@@ -241,7 +241,8 @@ All resources follow **base/overlay pattern**:
 5. **Nightscout** - CGM remote monitoring (uses FerretDB for MongoDB compatibility)
 6. **ntfy** - Notification service, web push + iOS support (production only)
 7. **pgAdmin** - PostgreSQL administration
-8. **Speedtest Tracker** - Internet speed history with Grafana integration (production only)
+8. **SearXNG** - Metasearch engine, LAN-only, replaces the Kagi subscription
+9. **Speedtest Tracker** - Internet speed history with Grafana integration (production only)
 
 ### PostgreSQL Architecture
 
@@ -405,3 +406,8 @@ See `docs/` dir for full docs:
 - **stack/**: Component-specific docs
 - **runbooks/**: Step-by-step operational procedures
 - **war-stories/**: Real-world troubleshooting experiences (highly recommended reading)
+- **campfire/**: What the campfire-namespace bots post (`PRODUCT.md`), and the
+  plan for moving the posting ones out to
+  [stringer](https://github.com/ronaldlokers/stringer). The visual system moved
+  there with the renderer: see stringer's `DESIGN.md` before changing anything a
+  bot draws.
