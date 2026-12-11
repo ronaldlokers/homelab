@@ -24,6 +24,16 @@ spec:
       main:
         containers:
           main:
+            # This block is shared across every Immich component (server,
+            # machine-learning, valkey). No limit was set before, and the
+            # server's 30-day peak (photo/video processing jobs) reached
+            # ~3Gi against a 1Gi request with nothing capping it above that.
+            # Machine-learning and valkey run nowhere near this; a limit only
+            # bounds the ceiling, so sharing one generous value here costs
+            # them nothing.
+            resources:
+              limits:
+                memory: 5Gi
             env:
               DB_HOSTNAME:
                 value: immich-cluster-rw.database.svc.cluster.local
