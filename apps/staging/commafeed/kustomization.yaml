@@ -33,4 +33,4 @@ patches:
 
 images:
   - name: athou/commafeed
-    newTag: 7.3.2-postgresql
+    newTag: 7.7.1-postgresql
