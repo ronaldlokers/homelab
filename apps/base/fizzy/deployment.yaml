@@ -104,14 +104,19 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          # Requests but no memory limit: a hard cap turns an image-processing
-          # spike (attachment previews go through libvips) into an OOM kill.
+          # No memory limit used to be set here at all, to keep an
+          # image-processing spike (attachment previews go through libvips)
+          # from becoming an OOM kill. Steady-state usage has been a stable
+          # ~4Gi for weeks (no leak), but with no ceiling at all it was free
+          # to run the node to the edge. This limit sits comfortably above
+          # that baseline rather than against it.
           resources:
             requests:
               cpu: 100m
               memory: 512Mi
             limits:
               cpu: "1"
+              memory: 6Gi
           volumeMounts:
             - name: fizzy-data
               mountPath: /rails/storage
