@@ -78,14 +78,17 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          # Requests but no memory limit: a hard cap turns an image-processing
-          # spike (attachment previews go through libvips) into an OOM kill.
+          # No memory limit used to be set here at all, to keep an
+          # image-processing spike (attachment previews go through libvips)
+          # from becoming an OOM kill. 30-day peak usage has stayed under
+          # 1.8Gi, so this limit sits well above that rather than against it.
           resources:
             requests:
               cpu: 100m
               memory: 512Mi
             limits:
               cpu: "1"
+              memory: 3Gi
           volumeMounts:
             - name: campfire-data
               mountPath: /rails/storage
