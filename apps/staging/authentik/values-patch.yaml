@@ -3,29 +3,49 @@ kind: HelmRelease
 metadata:
   name: authentik
 spec:
-  values:
-    # Nothing under `authentik:` — existingSecret makes the chart ignore it (see
-    # the base release). Staging's error reporting is disabled via
-    # AUTHENTIK_ERROR_REPORTING__ENABLED in authentik-secret.yaml instead.
-    # Mount the blueprint ConfigMap where authentik looks for custom blueprints.
-    # It watches this directory and re-applies hourly, so the OIDC providers in
-    # blueprints.yaml are reconciled the way everything else in this repo is
-    # rather than existing only in authentik's database.
-    global:
-      # Via chart values: the Deployment is created by Helm, so a kustomize
-      # patch targeting Deployment matches nothing.
-      deploymentAnnotations:
-        reloader.stakater.com/auto: "true"
-      volumes:
-        - name: blueprints
-          secret:
-            # A Secret, not a ConfigMap: it carries the OIDC client secrets so
-            # that recreating authentik does not invalidate every client.
-            secretName: authentik-blueprints
-      volumeMounts:
-        - name: blueprints
-          mountPath: /blueprints/custom
-          readOnly: true
+  # Everything here exists because staging is two vCPUs of an i3-7100U and the
+  # chart's defaults assume a machine that is not. The 2026.5.6 -> 2026.8.0
+  # upgrade took the server 9 minutes 56 seconds to reach Ready, and each of
+  # the three numbers below was within a minute of ending the upgrade badly.
+  #
+  # Nothing here is set on production, where the same upgrade rolled two
+  # replicas one at a time without incident.
 
+  # Helm waits five minutes and then calls the release failed. The upgrade
+  # above therefore "failed" while succeeding: the pods came up, and the
+  # HelmRelease sat in a failed state that nothing retries — no
+  # remediation.retries is configured — until it was forced by hand. Because
+  # apps is a `wait: true` Kustomization, that stalled release also failed the
+  # whole Kustomization, which reads as staging being broken when it is not.
+  #
+  # Same reasoning, and same 20m, as the kube-prometheus-stack release.
+  timeout: 20m
+  values:
     server:
-      replicas: 1
+      startupProbe:
+        # The chart allows 60 failures at 10s apart, so ~10 minutes to start.
+        # The server took 9m56s: it passed with four seconds to spare, and only
+        # because the worker happened to win the migration lock first. Doubling
+        # the budget costs nothing — a probe that has not succeeded yet is not
+        # consuming anything — and buys the difference between a slow start and
+        # a CrashLoopBackOff.
+        failureThreshold: 120
+        # The Rust entrypoint answers /-/health/live/ by asking the Python core
+        # over a unix socket, and while the core is still booting that request
+        # 500s rather than answering quickly. Three seconds is optimistic here.
+        timeoutSeconds: 10
+
+    worker:
+      startupProbe:
+        failureThreshold: 120
+        # `ak healthcheck` is a Django management command: it starts a Python
+        # interpreter, loads settings and talks to Postgres. On this box that
+        # does not finish in three seconds, which is not a health problem —
+        # it is a stopwatch problem:
+        #
+        #   Startup probe failed: command timed out: "ak healthcheck" timed
+        #   out after 3s
+        #
+        # Restarting a worker mid-migration because a health check was slow is
+        # how a slow upgrade becomes a failed one.
+        timeoutSeconds: 15

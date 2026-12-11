@@ -389,6 +389,53 @@ PY
 
 
 # ---------------------------------------------------------------------------
+# Every SOPS-encrypted file must still decrypt.
+#
+# The check above proves Flux would decrypt these; this proves there is still
+# something to decrypt. Four files had rotted before anyone ran `sops -d` on
+# them by hand (#497): two with a MAC over values that had since been edited by
+# hand, two multi-document files where later documents were encrypted separately
+# and appended, so decrypting the file as a whole tried one data key against
+# another's values. Every Kustomization was Ready throughout, because a cluster
+# holds the decrypted Secret and never reads the file again — the rot is
+# invisible until a rotation or an edit, which is the worst moment to find it.
+#
+# Only runs where a key exists. CI has none by design, so there it says so and
+# moves on rather than passing silently.
+# ---------------------------------------------------------------------------
+
+sops_key_file="${SOPS_AGE_KEY_FILE:-$HOME/.config/sops/age/keys.txt}"
+if [[ -z "${SOPS_AGE_KEY:-}" && ! -f "$sops_key_file" ]]; then
+  echo "INFO - Skipping the decrypt check: no age key on this machine"
+else
+  echo "INFO - Checking SOPS files still decrypt"
+  rotted=()
+  while IFS= read -r -d '' file; do
+    grep -qE '^sops:' "$file" || continue
+    # Plaintext to /dev/null, the complaint to a variable: a validation run
+    # should never put a decrypted secret on a terminal or in a CI log.
+    if ! why=$(sops --decrypt "$file" 2>&1 >/dev/null); then
+      rotted+=("${file#./}|$(head -n1 <<<"$why" | cut -c1-140)")
+    fi
+  done < <(find . -path ./.git -prune -o -type f -name '*.yaml' -not -name '.sops.yaml' -print0)
+
+  if ((${#rotted[@]})); then
+    printf "\nERROR - %d SOPS file(s) no longer decrypt:\n" "${#rotted[@]}"
+    for entry in "${rotted[@]}"; do
+      echo "  ${entry%%|*}"
+      echo "    ${entry#*|}"
+    done
+    echo
+    echo "  The cluster is probably fine — it holds the decrypted Secret already."
+    echo "  The file is not: it cannot be edited or rotated as it stands."
+    echo "  Recover with 'sops --decrypt --ignore-mac', or per document for a"
+    echo "  multi-document file, check the values against the live Secret, then"
+    echo "  re-encrypt the whole file. See #497."
+    exit 1
+  fi
+fi
+
+# ---------------------------------------------------------------------------
 # The CronJob copy of netpol-check.py must match the canonical one. Kustomize
 # will not read files outside its own directory, so the script is duplicated
 # into the overlay; without this the two drift and the scheduled check stops
@@ -396,12 +443,49 @@ PY
 # ---------------------------------------------------------------------------
 
 echo "INFO - Checking the scheduled-script copies match"
-for name in netpol-check secret-refs-check recovery-source-check; do
+for name in netpol-check recovery-source-check restore-drill; do
   if ! cmp -s "scripts/$name.py" "apps/base/$name/$name.py"; then
     printf "\nERROR - scripts/%s.py and apps/base/%s/%s.py differ\n" "$name" "$name" "$name"
     echo "  cp scripts/$name.py apps/base/$name/$name.py"
     exit 1
   fi
+done
+
+# ---------------------------------------------------------------------------
+# Nothing a cluster runs may be untagged.
+#
+# The stringer workloads carry no tag in base on purpose — one `images:` entry
+# per overlay is what stops five copies of the same build drifting apart. The
+# cost of that is a new way to be wrong: drop the overlay entry and every one of
+# them silently becomes :latest, which Kubernetes will happily pull and which
+# means a different thing on each node and each restart.
+# ---------------------------------------------------------------------------
+
+echo "INFO - Checking every image a cluster renders carries a tag"
+for env in staging production; do
+  kustomize build "apps/$env" | ENV="$env" python3 -c '
+import os, re, sys
+
+env = os.environ["ENV"]
+bad = []
+for line in sys.stdin:
+    m = re.match(r"\s*-?\s*image:\s*(\S+)", line)
+    if not m:
+        continue
+    image = m.group(1).strip("\"\x27")
+    # A digest is a tag stricter cousin, and pins just as hard.
+    if "@" in image:
+        continue
+    name = image.rsplit("/", 1)[-1]
+    if ":" not in name or name.endswith(":latest"):
+        bad.append(image)
+if bad:
+    print("\nERROR - apps/%s renders %d image(s) with no explicit tag:" % (env, len(bad)))
+    for image in sorted(set(bad)):
+        print("  " + image)
+    print("  An overlay `images:` entry is probably missing or misspelt.")
+    sys.exit(1)
+' || exit 1
 done
 
 echo "INFO - Validation passed"

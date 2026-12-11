@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: campfire-status-bot
+  namespace: campfire
+---
+# Cluster-scoped because the answer is cluster-wide, but read-only and limited
+# to the four kinds the script reads. Deliberately no secrets, no configmaps,
+# no write verb anywhere. `why` adds pods/log and events, which is a real
+# widening: an injected instruction inside a pod log could try to have other
+# logs read back into the room. RBAC is what bounds that — no secrets, no exec,
+# nothing writable — and redact() strips credential-shaped text on the way out.
+#
+# Adding a check means adding its kind here. The bot degrades to "not checked"
+# on a 403 rather than failing, so a missing rule shows up in the room instead
+# of in a crash loop.
+#
+# The morning briefing no longer uses this identity — it has its own, in
+# rbac-briefing.yaml, so that checks needing Secrets can be added there without
+# widening the token that reads pod logs into a model.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: campfire-status-bot
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  # `why` only. Pod logs are the most likely place for a credential to appear
+  # in plain text, which is why every tool result is run through redact()
+  # before the model or the room ever sees it.
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [events]
+    verbs: [list]
+  - apiGroups: ["kustomize.toolkit.fluxcd.io"]
+    resources: [kustomizations]
+    verbs: [list]
+  - apiGroups: ["helm.toolkit.fluxcd.io"]
+    resources: [helmreleases]
+    verbs: [list]
+  # Cluster.status.lastSuccessfulBackup, not the Backup objects: one small
+  # list rather than every backup ever taken.
+  - apiGroups: ["postgresql.cnpg.io"]
+    resources: [clusters]
+    verbs: [list]
+  - apiGroups: ["cert-manager.io"]
+    resources: [certificates]
+    verbs: [list]
+  # Volume.status.lastBackupAt for the same reason: 26 volumes rather than the
+  # 555 Backup objects behind them, and it carries the PVC name.
+  - apiGroups: ["longhorn.io"]
+    resources: [volumes]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: campfire-status-bot
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: campfire-status-bot
+subjects:
+  - kind: ServiceAccount
+    name: campfire-status-bot
+    namespace: campfire

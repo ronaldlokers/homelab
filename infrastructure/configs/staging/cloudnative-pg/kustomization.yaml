@@ -6,18 +6,17 @@ resources:
   - namespace.yaml
   - b2-credentials-secret.yaml
   - postgres-cluster.yaml
+  - postgres-objectstore.yaml
   - postgres-metrics-exporter-grants.yaml
   - nightscout-cluster.yaml
   - nightscout-objectstore.yaml
   - nightscout-documentdb-grants.yaml
-  # Immich is not deployed to staging (see apps/staging/kustomization.yaml),
-  # so its dedicated PostgreSQL cluster is not created either. The file is kept
-  # for when it is re-enabled.
   - scheduled-backup.yaml
   - authentik-database.yaml
+  - squirrel-database.yaml
+  - squirrel-role-secret.yaml
   - commafeed-database.yaml
   - linkding-database.yaml
-  - mealie-database.yaml
   - tandoor-database.yaml
 
 # Let reflector mirror each role credential into the namespace that uses it, so
@@ -51,19 +50,6 @@ patches:
           reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "linkding"
   - target:
       kind: Secret
-      name: pg-role-mealie
-    patch: |-
-      apiVersion: v1
-      kind: Secret
-      metadata:
-        name: pg-role-mealie
-        annotations:
-          reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
-          reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "mealie"
-          reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
-          reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "mealie"
-  - target:
-      kind: Secret
       name: pg-role-tandoor
     patch: |-
       apiVersion: v1
@@ -75,3 +61,16 @@ patches:
           reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "tandoor"
           reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
           reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "tandoor"
+  - target:
+      kind: Secret
+      name: pg-role-squirrel
+    patch: |-
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: pg-role-squirrel
+        annotations:
+          reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
+          reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "campfire"
+          reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
+          reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "campfire"

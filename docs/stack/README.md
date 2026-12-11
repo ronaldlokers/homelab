@@ -11,13 +11,16 @@ This document provides detailed information about all components running in the 
   - [MetalLB](./infrastructure/metallb.md)
   - [Traefik](./infrastructure/traefik.md)
 - Applications
+  - [Campfire](./applications/campfire.md)
   - [Commafeed](./applications/commafeed.md)
+  - [Fizzy](./applications/fizzy.md)
   - [Homepage](./applications/homepage.md)
   - [Immich](./applications/immich.md)
   - [Linkding](./applications/linkding.md)
   - [Nightscout](./applications/nightscout.md)
   - [ntfy](./applications/ntfy.md)
   - [pgAdmin](./applications/pgadmin.md)
+  - [SearXNG](./applications/searxng.md)
   - [Speedtest](./applications/speedtest.md)
 - Monitoring
   - [kube-prometheus-stack](./monitoring/kube-prometheus-stack.md)
@@ -41,7 +44,10 @@ This document provides detailed information about all components running in the 
 | Commafeed | ✅ | ✅ | RSS feed reader |
 | Immich | ✅ | ✅ | Photo and video management |
 | ntfy | ❌ | ✅ | Notification service |
+| Campfire | ❌ | ✅ | Group chat, bots, and a mirror of alerts |
+| Fizzy | ❌ | ✅ | Kanban board |
 | pgAdmin | ❌ | ✅ | PostgreSQL administration |
+| SearXNG | ✅ | ✅ | Metasearch engine |
 | Speedtest | ❌ | ✅ | Network speed test |
 | kube-prometheus-stack | ✅ | ✅ | Monitoring and observability |
 | Loki + Alloy | ✅ | ✅ | Log aggregation and querying |
