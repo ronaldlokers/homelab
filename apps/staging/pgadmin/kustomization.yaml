@@ -33,4 +33,4 @@ patches:
 
 images:
   - name: dpage/pgadmin4
-    newTag: "9.17"
+    newTag: "9.20"
