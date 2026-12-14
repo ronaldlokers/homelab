@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: confetti
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - confetti.ronaldlokers.nl
+  rules:
+    - host: confetti.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: confetti
+                port:
+                  number: 3000
+            path: /
+            pathType: Prefix

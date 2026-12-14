@@ -85,6 +85,11 @@ spec:
         login: true
         passwordSecret:
           name: pg-role-squirrel
+      - name: confetti
+        ensure: present
+        login: true
+        passwordSecret:
+          name: pg-role-confetti
 
   priorityClassName: homelab-database
   postgresUID: 999

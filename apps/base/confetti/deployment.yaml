@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: confetti
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: confetti
+  template:
+    metadata:
+      labels:
+        app: confetti
+    spec:
+      # The image's final stage runs as the `node` user from node:alpine,
+      # uid/gid 1000.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: confetti
+          image: ghcr.io/ronaldlokers/confetti
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: CONFETTI_URL
+              value: https://confetti.ronaldlokers.nl
+            - name: CONFETTI_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: confetti-secrets
+                  key: CONFETTI_AUTH_SECRET
+            # Confetti takes one postgres:// connection string rather than
+            # split host/user/password vars, so the pieces from pg-role-confetti
+            # (taken from the Secret so the role name and its password can
+            # never drift apart, #219) are assembled into it at startup
+            # instead of hardcoding the credential here.
+            - name: PG_ROLE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pg-role-confetti
+                  key: username
+            - name: PG_ROLE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-role-confetti
+                  key: password
+          command:
+            - sh
+            - -c
+            - |
+              export CONFETTI_DATABASE_URL="postgres://${PG_ROLE_USERNAME}:${PG_ROLE_PASSWORD}@postgres-cluster-rw.database.svc.cluster.local:5432/confetti"
+              exec node .output/server/index.mjs
+          securityContext:
+            allowPrivilegeEscalation: false
+          # Gates the liveness probe until the app has actually started and
+          # its drizzle migrations have run. Without this, liveness begins
+          # after initialDelaySeconds and kills the container on
+          # failureThreshold — ample on an idle cluster, not ample during
+          # convergence when every pod restarts at once and startup work
+          # contends for one disk. See docs/war-stories for the linkding
+          # incident that made this the default here.
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

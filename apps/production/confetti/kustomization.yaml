@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: confetti
+resources:
+  - ../../base/confetti/
+  - confetti-secrets.yaml
+  - ingress.yaml
+
+# Opt in to Reloader: roll this workload when confetti-secrets or the
+# reflector-mirrored pg-role-confetti change. Without it a rotation applies
+# cleanly and the pod keeps the old value, because env is injected only at
+# pod creation.
+patches:
+  - target:
+      kind: Deployment
+      name: confetti
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: confetti
+        annotations:
+          reloader.stakater.com/auto: "true"
+
+# Pinned here rather than left on `latest`: a release whose build failed
+# cannot be proposed, since the tag only exists once the multi-arch image is
+# actually pushed. Renovate reads this through its kustomize manager, against
+# the registry.
+# docker/metadata-action's type=semver,pattern={{version}} strips the tag's
+# leading `v`, so the pushed image tag is 0.1.0-alpha.1, not v0.1.0-alpha.1.
+images:
+  - name: ghcr.io/ronaldlokers/confetti
+    newTag: 0.1.0-alpha.1

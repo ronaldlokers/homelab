@@ -1,0 +1,18 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: confetti
+  namespace: database
+spec:
+  cluster:
+    name: postgres-cluster
+  name: confetti
+  # Owned by its own role, not the shared `app` one. Ownership matters beyond
+  # tidiness: a database's owner holds CONNECT implicitly, so revoking PUBLIC's
+  # CONNECT achieves nothing while `app` still owns the database.
+  #
+  # Confetti also creates its own schema — drizzle migrations run at boot
+  # (CONFETTI_MIGRATE_ON_START) — so the role must own the database from the
+  # start rather than have objects transferred afterwards, as linkding's were
+  # in #246. Same reasoning as squirrel.
+  owner: confetti
