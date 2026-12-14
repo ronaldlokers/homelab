@@ -23,6 +23,7 @@ resources:
   - campfire-uptime-review
   - cloudflared
   - commafeed
+  - confetti
   - fizzy
   - gatus
   - homepage

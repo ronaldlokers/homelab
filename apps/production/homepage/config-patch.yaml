@@ -83,6 +83,10 @@ data:
             icon: mdi-view-column-#22c55e
             href: https://fizzy.ronaldlokers.nl
             description: Kanban — what is wanted and why it was deferred
+        - Confetti:
+            icon: mdi-party-popper-#ec4899
+            href: https://confetti.ronaldlokers.nl
+            description: Project management — ordered backlogs and boards
 
     - DevOps:
         - Grafana:

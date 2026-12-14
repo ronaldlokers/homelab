@@ -23,6 +23,8 @@ spec:
           port: 2283 # immich-server
         - protocol: TCP
           port: 80 # ntfy (health check + alert publishing)
+        - protocol: TCP
+          port: 3000 # confetti
     - to:
         - ipBlock:
             cidr: 10.0.40.20/32

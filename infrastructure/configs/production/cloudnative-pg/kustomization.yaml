@@ -2,6 +2,12 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - role-secrets.yaml
+  # Standalone rather than appended into role-secrets.yaml: that file's nine
+  # documents share one file-level SOPS MAC (same iv, same encrypted mac
+  # blob), because it was produced by one whole-file `sops --encrypt` pass.
+  # Splicing an independently-encrypted document into it invalidates that
+  # shared MAC for the whole file. Own file, own MAC, no interaction.
+  - pg-role-confetti-secret.yaml
   - ../../base/cloudnative-pg
   - namespace.yaml
   - b2-credentials-secret.yaml
@@ -14,6 +20,7 @@ resources:
   - scheduled-backup.yaml
   - authentik-database.yaml
   - commafeed-database.yaml
+  - confetti-database.yaml
   - gatus-database.yaml
   - linkding-database.yaml
   - speedtest-database.yaml
@@ -38,6 +45,19 @@ patches:
           reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "commafeed"
           reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
           reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "commafeed"
+  - target:
+      kind: Secret
+      name: pg-role-confetti
+    patch: |-
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: pg-role-confetti
+        annotations:
+          reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
+          reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "confetti"
+          reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
+          reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "confetti"
   - target:
       kind: Secret
       name: pg-role-gatus
