@@ -4,7 +4,7 @@
 
 - **Severity**: Varies — this is both a drill and a real recovery procedure
 - **Estimated Time to Resolve**: 15 minutes, measured
-- **Applies to**: Campfire, Fizzy, linkding — every app whose entire state is
+- **Applies to**: Campfire, linkding — every app whose entire state is
   SQLite plus uploads on one PVC
 - **Environment**: Production
 - **Prerequisites**: `kubectl`, a completed Longhorn backup, ~200MB of spare

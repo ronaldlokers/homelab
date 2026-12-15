@@ -110,7 +110,7 @@ is who it talks as.
 | **Argus** | uptime, when a probe fails | Gatus, posting directly |
 | **Florence** | yesterday's glucose, into the closed `#Health` room | `campfire-nightscout-digest` |
 | **Foreman** | dependency updates left open | `campfire-renovate-digest` |
-| **Almanac** | statistics, whatever the subject | `campfire-speedtest-digest`, `campfire-storage-digest`, `campfire-reading-digest`, `campfire-fizzy-digest`, `campfire-uptime-review` |
+| **Almanac** | statistics, whatever the subject | `campfire-speedtest-digest`, `campfire-storage-digest`, `campfire-reading-digest`, `campfire-uptime-review` |
 
 Argus and Almanac both cover uptime and do not overlap: Argus posts the minute
 a probe fails and says nothing afterwards, so an outage is something you were
