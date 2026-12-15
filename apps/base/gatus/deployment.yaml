@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: gatus
-          image: ghcr.io/twin/gatus:v5.36.0
+          image: ghcr.io/twin/gatus:v5.38.0
           ports:
             - name: http
               containerPort: 8080
