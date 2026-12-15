@@ -23,4 +23,4 @@ patches:
 
 images:
   - name: ghcr.io/gethomepage/homepage
-    newTag: v2.2.0
+    newTag: v2.10.0
