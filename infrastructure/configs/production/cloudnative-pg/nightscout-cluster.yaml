@@ -72,16 +72,25 @@ spec:
       # replicas with client certificates over TLS.
       - host all streaming_replica all trust
       - host all postgres all md5
-      # DocumentDB connects over the socket as the calling role, not as postgres,
-      # so plain peer auth rejects it. The pg_ident map below maps the server's OS
-      # user onto app for socket connections only.
-      - local all app peer map=documentdb
+      # No local rule of our own: CNPG's FIXED rules (ahead of anything listed
+      # here) already carry `local all all peer map=local`, and a local/all/all
+      # rule we add below it can never be reached. DocumentDB's socket
+      # connections as the app role go through that FIXED rule instead — see
+      # the pg_ident entry below.
 
-    # Lets `local all app peer map=documentdb` above resolve: OS user postgres —
-    # which is what the server itself runs as — may connect as the app role over
-    # the Unix socket. Nothing else matches this map.
+    # DocumentDB connects over the socket as the calling role, not as postgres,
+    # so plain peer auth needs a mapping from the OS user to it. Named `local`
+    # rather than a map of our own, because the only pg_hba rule that ever
+    # sees a local connection is CNPG's FIXED `local all all peer map=local`
+    # — a map name we chose ourselves was never consulted, and every socket
+    # connection as app failed ("Peer authentication failed for user \"app\"",
+    # pg_hba.conf line 8, `no match in usermap "local"`) until nightscout
+    # 15.0.9 started treating that failure as fatal instead of swallowing it.
+    # Postgres tries every pg_ident line under a map name in order rather than
+    # stopping at the first, so this adds to CNPG's own `local postgres
+    # postgres` line rather than replacing it.
     pg_ident:
-      - documentdb postgres app
+      - local postgres app
 
   # Recovery, not initdb. Inert day to day — bootstrap only applies at Cluster
   # creation — which is why a stale prefix here goes unnoticed (#238). This
