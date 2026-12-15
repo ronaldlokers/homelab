@@ -54,7 +54,7 @@ A **runbook** is an action-oriented guide for handling specific incidents. Unlik
     payload carries no room-type field, so nothing in the code can verify it.
 
 - [**Restore a SQLite App from a Longhorn Backup**](sqlite-app-restore-from-longhorn-backup.md)
-  - **Symptoms**: Lost or corrupt state for Campfire, Fizzy or linkding — or a drill
+  - **Symptoms**: Lost or corrupt state for Campfire or linkding — or a drill
   - **Severity**: Varies
   - **Time to Fix**: 15 minutes, measured
   - **Note**: The `-wal` file carries the most recent writes; copying only the

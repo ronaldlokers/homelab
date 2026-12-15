@@ -78,7 +78,6 @@ RESTART_ALLOW = (
     "campfire/campfire-alert-bridge",
     "cloudflared/cloudflared",
     "commafeed/commafeed",
-    "fizzy/fizzy",
     "gatus/gatus",
     "homepage/homepage",
     "immich/immich-machine-learning",

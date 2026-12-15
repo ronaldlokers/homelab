@@ -79,10 +79,6 @@ data:
             icon: mdi-campfire-#f97316
             href: https://campfire.ronaldlokers.nl
             description: Chat — alerts, deploys and Houston
-        - Fizzy:
-            icon: mdi-view-column-#22c55e
-            href: https://fizzy.ronaldlokers.nl
-            description: Kanban — what is wanted and why it was deferred
         - Confetti:
             icon: mdi-party-popper-#ec4899
             href: https://confetti.ronaldlokers.nl

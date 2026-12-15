@@ -9,7 +9,6 @@ resources:
   - campfire-reading-digest
   - campfire-alert-bridge
   - campfire-kube-actor
-  - campfire-fizzy-digest
   - campfire-memories
   - campfire-mention
   - campfire-morning-briefing
@@ -24,7 +23,6 @@ resources:
   - cloudflared
   - commafeed
   - confetti
-  - fizzy
   - gatus
   - homepage
   - immich
