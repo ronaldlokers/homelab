@@ -58,7 +58,7 @@ spec:
           containers:
             - name: drill
               # kubectl and python3 in one image, as the other checks use.
-              image: alpine/k8s:1.37.3
+              image: alpine/k8s:1.37.4
               command: ["/bin/sh", "-c"]
               args:
                 - |
