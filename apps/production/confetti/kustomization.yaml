@@ -6,6 +6,7 @@ resources:
   - confetti-secrets.yaml
   - confetti-oidc-secret.yaml
   - network-policy-oidc.yaml
+  - network-policy-cloudflared.yaml
   - ingress.yaml
 
 # Opt in to Reloader: roll this workload when confetti-secrets, confetti-oidc
