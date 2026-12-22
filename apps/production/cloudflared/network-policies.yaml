@@ -74,7 +74,7 @@ spec:
 ---
 # Allow egress to the origin services cloudflared fronts.
 #
-# ntfy only. Immich was removed: it was the one application reachable from the
+# ntfy and confetti. Immich was removed: it was the one application reachable from the
 # internet over plain http, because tunnel traffic never passes the Traefik
 # router that carries the https-redirect middleware (#304). It is now LAN-only
 # like everything else, reached from outside over Tailscale.
@@ -95,3 +95,10 @@ spec:
       ports:
         - protocol: TCP
           port: 80
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: confetti
+      ports:
+        - protocol: TCP
+          port: 3000
