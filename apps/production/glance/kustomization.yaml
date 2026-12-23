@@ -16,8 +16,6 @@ patches:
       kind: Deployment
       metadata:
         name: glance
-        annotations:
-          reloader.stakater.com/auto: "true"
       spec:
         template:
           spec:

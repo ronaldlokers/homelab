@@ -13,3 +13,5 @@ resources:
   - alertmanager-config.yaml
   - job-alerts.yaml
   - authentik-alerts.yaml
+components:
+  - ../../base/flux-metrics
