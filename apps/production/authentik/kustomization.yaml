@@ -10,6 +10,7 @@ resources:
   - authentik-secret.yaml
   - blueprints.yaml
   - ingress.yaml
+  - glance-outpost.yaml
 patches:
   - path: values-patch.yaml
     target:
