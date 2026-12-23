@@ -27,6 +27,10 @@ data:
       # That is the expected failure mode of a self-hosted metasearch instance,
       # so the page is worth having.
       enable_metrics: true
+      # Sent in the User-Agent to Wikimedia and OpenStreetMap, whose API
+      # policies require a way to reach the operator. The wikipedia, wikidata
+      # and openstreetmap engines refuse to load without it.
+      contact_url: "mailto:searXNG@ronald.lokers.email"
 
     server:
       # secret_key and base_url are not set here. Both are read from the
