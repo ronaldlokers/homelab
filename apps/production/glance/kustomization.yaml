@@ -4,6 +4,7 @@ namespace: glance
 resources:
   - ../../base/glance
   - ingress.yaml
+  - monitoring-egress.yaml
   - config-secret.yaml
   - widgets-secret.yaml
 patches:
