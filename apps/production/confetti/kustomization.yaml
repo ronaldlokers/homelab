@@ -34,4 +34,4 @@ patches:
 # leading `v`, so the pushed image tag is 1.0.0, not v1.0.0.
 images:
   - name: ghcr.io/ronaldlokers/confetti
-    newTag: 1.4.0
+    newTag: 1.5.0
