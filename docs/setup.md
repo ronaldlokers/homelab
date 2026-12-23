@@ -2,6 +2,8 @@
 
 This guide walks through setting up both the staging and production Kubernetes clusters.
 
+For the on-demand local VM, see [Local staging](local-staging.md).
+
 ## Staging Cluster (k3d)
 
 The staging cluster runs in k3d on an Ubuntu Server VM in Proxmox on `hightower` (Intel NUC7i3DNHE).

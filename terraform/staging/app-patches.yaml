@@ -1,0 +1,56 @@
+- target:
+    kind: CronJob
+  patch: |-
+    - op: add
+      path: /spec/suspend
+      value: true
+- target:
+    kind: NetworkPolicy
+    name: allow-squirrel-to-authentik|allow-oidc-egress
+  patch: |-
+    - op: replace
+      path: /spec/egress/0/to/0/ipBlock/cidr
+      value: VM_IP/32
+- target:
+    kind: NetworkPolicy
+    name: glance
+  patch: |-
+    - op: replace
+      path: /spec/egress/2/to/1/ipBlock/cidr
+      value: VM_IP/32
+# Use the local CNPG password instead of the hosted instance's URL.
+- target:
+    kind: Secret
+    name: ferretdb-url-secret
+  patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: ferretdb-url-secret
+# A fresh Authentik database has no persisted base URL.
+- target:
+    kind: HelmRelease
+    name: authentik
+  patch: |-
+    - op: add
+      path: /spec/postRenderers
+      value:
+        - kustomize:
+            patches:
+              - target:
+                  kind: Deployment
+                  name: authentik-server
+                patch: |-
+                  apiVersion: apps/v1
+                  kind: Deployment
+                  metadata:
+                    name: authentik-server
+                  spec:
+                    template:
+                      spec:
+                        containers:
+                          - name: server
+                            env:
+                              - name: AUTHENTIK_WEB__BASE_URL
+                                value: https://authentik.staging.ronaldlokers.nl

@@ -1,0 +1,49 @@
+# The laptop must never compete for the hosted backup prefix, DNS or alerts.
+- target:
+    kind: ObjectStore|ScheduledBackup|ClusterIssuer|Certificate|Alert|Provider|TLSStore
+  patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: unused
+- target:
+    kind: Secret
+    name: b2-credentials|cloudflare-api-token
+  patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: unused
+- target:
+    kind: Cluster
+    group: postgresql.cnpg.io
+  patch: |-
+    - op: remove
+      path: /spec/plugins
+- target:
+    kind: Cluster
+    name: nightscout-cluster
+  patch: |-
+    - op: remove
+      path: /spec/externalClusters
+    - op: remove
+      path: /spec/backup
+    - op: replace
+      path: /spec/bootstrap
+      value:
+        initdb:
+          database: app
+          owner: app
+          postInitSQL:
+            - CREATE EXTENSION IF NOT EXISTS documentdb CASCADE;
+            - GRANT documentdb_admin_role TO app;
+- target:
+    kind: NetworkPolicy
+    name: allow-k8s-api-egress
+    namespace: monitoring|database
+  patch: |-
+    - op: replace
+      path: /spec/egress/1/to/0/ipBlock/cidr
+      value: VM_IP/32

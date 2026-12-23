@@ -1,0 +1,20 @@
+[Unit]
+Description=Local staging DNS and HTTPS
+After=systemd-resolved.service
+ConditionPathExists=!/sys/class/net/staging-dns
+Requires=systemd-resolved.service
+
+[Service]
+Type=exec
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+# A separate link scopes the DNS route without changing Wi-Fi or VPN settings.
+ExecStartPre=+/usr/bin/ip link add staging-dns type dummy
+ExecStartPre=+/usr/bin/ip address add 192.0.2.53/32 dev staging-dns
+ExecStartPre=+/usr/bin/ip link set staging-dns up
+ExecStartPre=+/usr/bin/resolvectl default-route staging-dns no
+ExecStartPre=+/usr/bin/resolvectl dns staging-dns 192.0.2.53:1053
+ExecStartPre=+/usr/bin/resolvectl domain staging-dns ~staging.ronaldlokers.nl
+ExecStart=/usr/bin/bash -ec '/usr/bin/dnsmasq --no-daemon --conf-file=/dev/null --no-hosts --no-resolv --bind-interfaces --listen-address=192.0.2.53 --port=1053 --local=/staging.ronaldlokers.nl/ --address=/staging.ronaldlokers.nl/127.0.0.1 & /usr/bin/socat TCP4-LISTEN:443,bind=127.0.0.1,reuseaddr,fork TCP4:127.0.0.1:18443 & while test -e /run/libvirt/qemu/homelab-staging.pid; do sleep 1; done & wait -n'
+ExecStopPost=-+/usr/bin/ip link del staging-dns
