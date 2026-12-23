@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: glance
+resources:
+  - ../../base/glance
+  - ingress.yaml
+  - config-secret.yaml
+  - widgets-secret.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: glance
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: glance
+        annotations:
+          reloader.stakater.com/auto: "true"
+      spec:
+        template:
+          spec:
+            containers:
+              - name: glance
+                envFrom:
+                  - secretRef:
+                      name: glance-widgets
