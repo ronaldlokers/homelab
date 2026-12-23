@@ -6,6 +6,7 @@ resources:
   - allow-ingress-to-apps.yaml
   - allow-apps-to-database.yaml
   - allow-monitoring.yaml
+  - allow-glance-to-prometheus.yaml
   - allow-egress-internet.yaml
   - allow-database-to-k8s-api.yaml
   - allow-homepage-to-k8s-api.yaml
