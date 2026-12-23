@@ -173,6 +173,11 @@ def guarded_pod_on(ctx, node, exclude_ns=()):
             continue
         if p["spec"].get("hostNetwork"):
             continue
+        if p["metadata"].get("deletionTimestamp"):
+            continue
+        if not any(c["type"] == "Ready" and c["status"] == "True"
+                   for c in p["status"].get("conditions", [])):
+            continue
         if p["status"].get("phase") != "Running":
             continue
         if p["metadata"]["namespace"] not in guarded:
