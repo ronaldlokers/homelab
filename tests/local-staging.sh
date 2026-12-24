@@ -13,6 +13,10 @@ for item in config:infrastructure/configs app:apps monitoring:monitoring/control
 done
 jq -se '
   ([.[] | select(.kind=="Cluster" and .spec.bootstrap.initdb)] | length)==2 and
+  any(.[]; .kind=="TLSStore" and .spec.defaultCertificate.secretName=="wildcard-staging-ronaldlokers-nl-tls") and
+  ([.[] | select(.kind=="Deployment" and
+    any(.spec.template.spec.containers[0].volumeMounts[]?; .name=="staging-ca" and .readOnly))
+    | .metadata.name] | sort)==["gatus","linkding","squirrel","tandoor"] and
   any(.[]; .metadata.name=="loki" and .kind=="HelmRelease" and
       .spec.values.minio.enabled==false and .spec.values.loki.storage.type=="filesystem") and
   all(.[];

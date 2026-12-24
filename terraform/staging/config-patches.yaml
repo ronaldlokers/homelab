@@ -1,6 +1,6 @@
 # The laptop must never compete for the hosted backup prefix, DNS or alerts.
 - target:
-    kind: ObjectStore|ScheduledBackup|ClusterIssuer|Certificate|Alert|Provider|TLSStore
+    kind: ObjectStore|ScheduledBackup|ClusterIssuer|Certificate|Alert|Provider
   patch: |-
     $patch: delete
     apiVersion: v1

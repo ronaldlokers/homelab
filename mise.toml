@@ -42,3 +42,6 @@ run = "scripts/staging.sh down"
 
 [tasks."staging:destroy"]
 run = "scripts/staging.sh destroy"
+
+[tasks."staging:browser"]
+run = "scripts/staging-browser.sh"

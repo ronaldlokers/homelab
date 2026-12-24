@@ -26,6 +26,7 @@ grep -A1 '^# staging' "$keyfile" | grep '^AGE-SECRET-KEY-' |
   kubectl apply --server-side -f -
 controller=https://github.com/rancher/system-upgrade-controller/releases/download/v0.21.1
 kubectl apply -f "$controller/crd.yaml" -f "$controller/system-upgrade-controller.yaml"
+../../scripts/staging-tls.sh
 # Resolve staging hostnames inside this VM only.
 kubectl -n kube-system create configmap coredns-custom \
   --from-literal="staging.override=template IN A staging.ronaldlokers.nl {

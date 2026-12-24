@@ -36,7 +36,7 @@ temporary interface routes only staging.ronaldlokers.nl and its subdomains
 to a local DNS server. HTTPS on 127.0.0.1:443 forwards to port 18443.
 Check with `resolvectl query authentik.staging.ronaldlokers.nl`. Browsers
 using their own DNS or cached answers may still reach hosted staging.
-Use a separate browser profile to avoid sharing cookies across environments.
+Use the dedicated browser below to keep login cookies separate.
 When the VM stops the normal DNS answer returns. To uninstall, run
 
 ```sh
@@ -62,10 +62,36 @@ Kustomizations become ready and inspect the workload rollouts before promotion.
 
 For a local shell use `export KUBECONFIG="$PWD/terraform/staging/.local/kubeconfig"`.
 Check `kubectl get nodes` for homelab-staging. No global kubeconfig is modified.
-For an ingress smoke test run
-`curl -k --connect-to ::127.0.0.1:18443 https://authentik.staging.ronaldlokers.nl/-/health/live/` without credentials.
-Local ingress uses the default Traefik certificate. Browser trust and OIDC
-callbacks still need certificate setup. Public DNS stays on Proxmox.
+## Local sign-in
+
+Install Chromium, OpenSSL and NSS (including certutil). Once Authentik is
+ready, run `mise run staging:browser` in the same checkout. The task starts
+Chromium with a separate home and profile. It pins staging hostnames to
+loopback and trusts the staging CA in that profile's own NSS database.
+The regular browser and system trust store are unchanged. Close this browser
+before shutting down the VM. Public DNS stays on Proxmox.
+
+On first use, set a password for the local Authentik admin in your terminal.
+This command explicitly selects the guest. Keep the password out of Git.
+
+```sh
+kubectl --kubeconfig terraform/staging/.local/kubeconfig -n authentik exec -it deploy/authentik-server -- ak changepassword akadmin
+```
+
+Sign in as `akadmin` and create a local user with an email address. Add the user
+to `squirrel-users` to test Squirrel. Local identities have different IDs from
+hosted staging. Linkding offers **Login with OIDC**. Tandoor requires its own
+first admin at `https://tandoor.staging.ronaldlokers.nl/setup/` before OIDC.
+
+The local CA signing key is discarded after issuance. The guest serves a
+wildcard certificate for one year, replaced on startup in its last week.
+Restart the dedicated browser after rotation. To check TLS from a terminal run
+
+```sh
+curl --cacert terraform/staging/.local/tls/ca.crt https://authentik.staging.ronaldlokers.nl/-/health/live/
+```
+
+## Data and upgrades
 
 Local databases start empty. Loki uses the guest filesystem because the hosted MinIO image failed a fresh pull. Backups, external certificate issuance, Flux
 notifications and application CronJobs are excluded or suspended. No hosted

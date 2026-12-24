@@ -9,8 +9,18 @@
     name: allow-squirrel-to-authentik|allow-oidc-egress
   patch: |-
     - op: replace
-      path: /spec/egress/0/to/0/ipBlock/cidr
-      value: VM_IP/32
+      path: /spec/egress/0
+      value:
+        to:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: kube-system
+            podSelector:
+              matchLabels:
+                app.kubernetes.io/name: traefik
+        ports:
+          - protocol: TCP
+            port: 8443
 - target:
     kind: NetworkPolicy
     name: glance
@@ -54,3 +64,50 @@
                             env:
                               - name: AUTHENTIK_WEB__BASE_URL
                                 value: https://authentik.staging.ronaldlokers.nl
+- target:
+    kind: Deployment
+    name: linkding|tandoor|squirrel|gatus
+  patch: |-
+    - op: add
+      path: /spec/template/spec/volumes/-
+      value:
+        name: staging-ca
+        configMap:
+          name: staging-ca
+    - op: add
+      path: /spec/template/spec/containers/0/volumeMounts/-
+      value:
+        name: staging-ca
+        mountPath: /etc/staging-ca
+        readOnly: true
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: REQUESTS_CA_BUNDLE
+        value: /etc/staging-ca/ca.pem
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: SSL_CERT_FILE
+        value: /etc/staging-ca/ca.pem
+# The existing Glance blueprint binds to this username. No hosted password or admin rights.
+- target:
+    kind: ConfigMap
+    name: authentik-blueprint-session
+  patch: |-
+    - op: add
+      path: /data/local-user.yaml
+      value: |
+        version: 1
+        metadata:
+          name: Local staging user
+          labels:
+            blueprints.goauthentik.io/instantiate: "true"
+        entries:
+          - model: authentik_core.user
+            state: created
+            identifiers:
+              username: ronaldlokers
+            attrs:
+              name: Local staging
+              email: ronaldlokers@example.invalid
