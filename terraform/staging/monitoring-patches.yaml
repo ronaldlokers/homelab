@@ -1,0 +1,18 @@
+# The hosted MinIO image is no longer available for a cold pull.
+- target:
+    kind: HelmRelease
+    name: loki
+  patch: |-
+    - op: replace
+      path: /spec/values/minio/enabled
+      value: false
+    - op: add
+      path: /spec/values/loki/storage
+      value:
+        type: filesystem
+    - op: replace
+      path: /spec/values/loki/schemaConfig/configs/0/object_store
+      value: filesystem
+    - op: replace
+      path: /spec/values/loki/compactor/delete_request_store
+      value: filesystem

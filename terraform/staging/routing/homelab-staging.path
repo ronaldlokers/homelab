@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch the local staging VM
+
+[Path]
+PathExists=/run/libvirt/qemu/homelab-staging.pid
+
+[Install]
+WantedBy=multi-user.target

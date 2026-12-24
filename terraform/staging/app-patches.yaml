@@ -1,0 +1,113 @@
+- target:
+    kind: CronJob
+  patch: |-
+    - op: add
+      path: /spec/suspend
+      value: true
+- target:
+    kind: NetworkPolicy
+    name: allow-squirrel-to-authentik|allow-oidc-egress
+  patch: |-
+    - op: replace
+      path: /spec/egress/0
+      value:
+        to:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: kube-system
+            podSelector:
+              matchLabels:
+                app.kubernetes.io/name: traefik
+        ports:
+          - protocol: TCP
+            port: 8443
+- target:
+    kind: NetworkPolicy
+    name: glance
+  patch: |-
+    - op: replace
+      path: /spec/egress/2/to/1/ipBlock/cidr
+      value: VM_IP/32
+# Use the local CNPG password instead of the hosted instance's URL.
+- target:
+    kind: Secret
+    name: ferretdb-url-secret
+  patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: ferretdb-url-secret
+# A fresh Authentik database has no persisted base URL.
+- target:
+    kind: HelmRelease
+    name: authentik
+  patch: |-
+    - op: add
+      path: /spec/postRenderers
+      value:
+        - kustomize:
+            patches:
+              - target:
+                  kind: Deployment
+                  name: authentik-server
+                patch: |-
+                  apiVersion: apps/v1
+                  kind: Deployment
+                  metadata:
+                    name: authentik-server
+                  spec:
+                    template:
+                      spec:
+                        containers:
+                          - name: server
+                            env:
+                              - name: AUTHENTIK_WEB__BASE_URL
+                                value: https://authentik.staging.ronaldlokers.nl
+- target:
+    kind: Deployment
+    name: linkding|tandoor|squirrel|gatus
+  patch: |-
+    - op: add
+      path: /spec/template/spec/volumes/-
+      value:
+        name: staging-ca
+        configMap:
+          name: staging-ca
+    - op: add
+      path: /spec/template/spec/containers/0/volumeMounts/-
+      value:
+        name: staging-ca
+        mountPath: /etc/staging-ca
+        readOnly: true
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: REQUESTS_CA_BUNDLE
+        value: /etc/staging-ca/ca.pem
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: SSL_CERT_FILE
+        value: /etc/staging-ca/ca.pem
+# The existing Glance blueprint binds to this username. No hosted password or admin rights.
+- target:
+    kind: ConfigMap
+    name: authentik-blueprint-session
+  patch: |-
+    - op: add
+      path: /data/local-user.yaml
+      value: |
+        version: 1
+        metadata:
+          name: Local staging user
+          labels:
+            blueprints.goauthentik.io/instantiate: "true"
+        entries:
+          - model: authentik_core.user
+            state: created
+            identifiers:
+              username: ronaldlokers
+            attrs:
+              name: Local staging
+              email: ronaldlokers@example.invalid

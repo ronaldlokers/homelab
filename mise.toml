@@ -14,6 +14,8 @@ sops = "latest"
 age = "latest"
 "pipx:ansible-core" = "latest"
 terraform = "latest"
+yq = "4"
+jq = "1"
 
 [env]
 MISE_ENV_FILE = ".env"
@@ -28,3 +30,18 @@ enter = "mise install -q"
 [settings]
 # hooks are still experimental in mise
 experimental = true
+
+[tasks."staging:up"]
+run = "scripts/staging.sh up"
+
+[tasks."staging:status"]
+run = "scripts/staging.sh status"
+
+[tasks."staging:down"]
+run = "scripts/staging.sh down"
+
+[tasks."staging:destroy"]
+run = "scripts/staging.sh destroy"
+
+[tasks."staging:browser"]
+run = "scripts/staging-browser.sh"
