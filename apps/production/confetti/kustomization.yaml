@@ -7,6 +7,7 @@ resources:
   - confetti-oidc-secret.yaml
   - network-policy-oidc.yaml
   - network-policy-cloudflared.yaml
+  - network-policy-mcp-oauth.yaml
   - ingress.yaml
 
 # Opt in to Reloader: roll this workload when confetti-secrets, confetti-oidc
@@ -34,4 +35,4 @@ patches:
 # leading `v`, so the pushed image tag is 1.0.0, not v1.0.0.
 images:
   - name: ghcr.io/ronaldlokers/confetti
-    newTag: 1.6.0
+    newTag: 1.7.0
