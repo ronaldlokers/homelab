@@ -216,12 +216,16 @@ jobs:
           # gate every time — which is what happened on #221, a genuine token
           # rotation that reached the cluster correctly.
           #
-          # If every Flux-managed file this PR touches is a SOPS-encrypted
-          # Secret, there is nothing a rendered diff could ever show, so the gate
-          # does not apply.
+          # A Kustomization file only wires resources together; it is not itself
+          # part of flate's render. Ignore it here when the accompanying resource
+          # files are all encrypted Secrets, which flate also omits.
           only_secrets=true
+          has_secret=false
           while IFS= read -r f; do
             is_rendered "$f" || continue
+            case "${f##*/}" in
+              kustomization.yaml|kustomization.yml|Kustomization) continue ;;
+            esac
             # Deleted files cannot be inspected; treat them as ordinary changes.
             # The helper parses the file rather than grepping it — see its
             # docstring for the multi-document bypass that motivated it.
@@ -229,9 +233,10 @@ jobs:
               only_secrets=false
               break
             fi
+            has_secret=true
           done < <(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
 
-          if [ "$only_secrets" = true ]; then
+          if [ "$only_secrets" = true ] && [ "$has_secret" = true ]; then
             echo "Only SOPS-encrypted Secrets changed — flate redacts Secret"
             echo "contents, so no rendered diff is possible. Gate does not apply."
             exit 0
