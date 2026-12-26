@@ -169,6 +169,15 @@ endpoints:
       - "[CERTIFICATE_EXPIRATION] > 336h"
     alerts:
       - type: custom
+  - name: forgejo
+    group: homelab
+    url: "https://git.lokilabs.nl/api/healthz"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+    alerts:
+      - type: custom
   - name: linkding
     group: homelab
     url: "https://linkding.ronaldlokers.nl"
