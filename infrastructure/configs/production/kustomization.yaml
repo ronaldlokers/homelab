@@ -13,6 +13,7 @@ resources:
   - cloudnative-pg
   - external-services
   - flux-alerts
+  - k3s-etcd-s3-config-secret.yaml
   - metallb
   - tailscale
   # traefik-authentik-forward-auth-middleware.yaml was here until 26 August
