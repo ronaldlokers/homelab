@@ -33,6 +33,11 @@ A **runbook** is an action-oriented guide for handling specific incidents. Unlik
 
 ### Infrastructure Issues
 
+- [**Restore the K3s Datastore from B2**](etcd-s3-restore.md)
+  - **Symptoms**: etcd quorum or control-plane datastore is lost
+  - **Severity**: Critical; cluster-wide recovery
+  - **Time to Fix**: Depends on the failure and node recovery
+
 - [**k3s Node Certificates Approaching Expiry**](k3s-certificate-rotation.md)
   - **Symptoms**: `CertificateExpirationWarning` events; nothing broken yet
   - **Severity**: Medium

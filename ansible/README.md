@@ -1,7 +1,8 @@
 # Node configuration
 
 Host state for the three CM5 control plane nodes: packages, inotify limits,
-persistent journald, and the etcd bind mount from NVMe (#159).
+persistent journald, the etcd bind mount from NVMe, and compressed etcd
+snapshots uploaded to B2.
 
 ## Running it
 
@@ -21,6 +22,10 @@ Idempotent, one node at a time.
 **Moving etcd data** — bind-mounting over a live etcd database hides it from
 k3s. The play stops in that case and points at
 `docs/runbooks/etcd-migrate-to-nvme.md`. It creates the mount on a fresh node.
+
+**Restoring etcd** — see `docs/runbooks/etcd-s3-restore.md`. The S3 config
+Secret is available while Kubernetes is running; restore from B2 needs the
+S3 settings passed directly to K3s.
 
 ## Note
 

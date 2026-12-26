@@ -104,3 +104,16 @@
     fstype: none
     opts: bind
     state: mounted
+
+- name: K3s sends scheduled etcd snapshots to the S3 config Secret
+  ansible.builtin.copy:
+    dest: /etc/rancher/k3s/config.yaml
+    owner: root
+    group: root
+    mode: "0600"
+    content: |
+      # Managed by ansible/roles/k3s_node.
+      etcd-s3: true
+      etcd-s3-config-secret: k3s-etcd-s3-config
+      etcd-snapshot-compress: true
+  notify: Restart k3s
