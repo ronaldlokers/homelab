@@ -1,0 +1,23 @@
+# Egress to authentik for discovery and the token exchange. The internet policy
+# blocks private ranges. The MetalLB VIP is rewritten to a Traefik pod before
+# egress rules are evaluated, so this names Traefik on 8443 (#293).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-oidc-egress
+  namespace: forgejo
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - protocol: TCP
+          port: 8443

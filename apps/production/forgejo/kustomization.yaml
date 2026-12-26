@@ -6,7 +6,10 @@ resources:
   - forgejo-secret.yaml
   - certificate.yaml
   - ingress.yaml
+  - forgejo-oidc-secret.yaml
+  - network-policy-oidc.yaml
 patches:
+  - path: oidc-patch.yaml
   - target:
       kind: Deployment
     patch: |-

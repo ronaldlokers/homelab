@@ -1,0 +1,57 @@
+# Forgejo keeps login sources in its database and has no setting for them, so
+# an init container writes this one on every start. Same env and volume as the
+# app container; the entrypoint builds app.ini before running the script.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: oidc-source
+          # Keep in step with the forgejo container in the base.
+          image: codeberg.org/forgejo/forgejo:17.0.5-rootless
+          args:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              forgejo migrate
+              id=$(forgejo admin auth list | awk '$2 == "authentik" {print $1}')
+              if [ -n "$id" ]; then set -- update-oauth --id "$id"; else set -- add-oauth; fi
+              # A warning, not a failure: authentik being down must not stop
+              # Forgejo from starting. Password login still works.
+              forgejo admin auth "$@" --name authentik --provider openidConnect \
+                --key "$OIDC_CLIENT_ID" --secret "$OIDC_CLIENT_SECRET" \
+                --scopes email --scopes profile \
+                --auto-discover-url "$OIDC_DISCOVERY_URL" \
+                || echo "WARNING: authentik login source not written"
+          env:
+            - name: GITEA__database__DB_TYPE
+              value: sqlite3
+            - name: GITEA__database__SQLITE_JOURNAL_MODE
+              value: WAL
+            - name: GITEA__security__INSTALL_LOCK
+              value: "true"
+            - name: OIDC_DISCOVERY_URL
+              value: https://authentik.ronaldlokers.nl/application/o/forgejo/.well-known/openid-configuration
+          envFrom:
+            - secretRef:
+                name: forgejo-secrets
+            - secretRef:
+                name: forgejo-oidc
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/gitea
