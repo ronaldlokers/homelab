@@ -19,14 +19,19 @@ spec:
               set -e
               forgejo migrate
               id=$(forgejo admin auth list | awk '$2 == "authentik" {print $1}')
-              if [ -n "$id" ]; then set -- update-oauth --id "$id"; else set -- add-oauth; fi
-              # A warning, not a failure: authentik being down must not stop
+              if [ -n "$id" ]; then set -- update-oauth --id "$id"; tries=1
+              else set -- add-oauth; tries=30; fi
+              # A new source waits for authentik to publish the application. In
+              # the end it only warns: authentik being down must not keep
               # Forgejo from starting. Password login still works.
-              forgejo admin auth "$@" --name authentik --provider openidConnect \
+              until forgejo admin auth "$@" --name authentik --provider openidConnect \
                 --key "$OIDC_CLIENT_ID" --secret "$OIDC_CLIENT_SECRET" \
                 --scopes email --scopes profile \
-                --auto-discover-url "$OIDC_DISCOVERY_URL" \
-                || echo "WARNING: authentik login source not written"
+                --auto-discover-url "$OIDC_DISCOVERY_URL"; do
+                tries=$((tries - 1))
+                if [ "$tries" -le 0 ]; then echo "WARNING: authentik login source not written"; break; fi
+                sleep "${RETRY_SECONDS:-10}"
+              done
           env:
             - name: GITEA__database__DB_TYPE
               value: sqlite3
