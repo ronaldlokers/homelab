@@ -1,0 +1,13 @@
+# Repositories, the SQLite database and app.ini all live on this one volume.
+# Longhorn's default recurring jobs back it up.
+# storageClassName is set per overlay: production has two default classes.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: forgejo-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi

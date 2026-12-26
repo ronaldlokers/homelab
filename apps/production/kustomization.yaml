@@ -23,6 +23,7 @@ resources:
   - cloudflared
   - commafeed
   - confetti
+  - forgejo
   - gatus
   - homepage
   - glance

@@ -1,0 +1,39 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: forgejo
+resources:
+  - ../../base/forgejo/
+  - forgejo-secret.yaml
+  - certificate.yaml
+  - ingress.yaml
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: placeholder
+        annotations:
+          reloader.stakater.com/auto: "true"
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: GITEA__server__ROOT_URL
+          value: https://git.lokilabs.nl/
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: GITEA__server__DOMAIN
+          value: git.lokilabs.nl
+  # Production has two default StorageClasses, so state it.
+  - target:
+      kind: PersistentVolumeClaim
+      name: forgejo-data
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: longhorn
