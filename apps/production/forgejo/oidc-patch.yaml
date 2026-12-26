@@ -9,13 +9,11 @@ spec:
   template:
     spec:
       containers:
-        # Authentik is the only way in. git over HTTPS takes an access token.
+        # Authentik is the only web sign-in. git and the API are unchanged.
         # If authentik is gone, revert these to get password login back.
         - name: forgejo
           env:
             - name: GITEA__service__ENABLE_INTERNAL_SIGNIN
-              value: "false"
-            - name: GITEA__service__ENABLE_BASIC_AUTHENTICATION
               value: "false"
             - name: GITEA__openid__ENABLE_OPENID_SIGNIN
               value: "false"
