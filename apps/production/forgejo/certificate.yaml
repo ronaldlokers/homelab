@@ -1,0 +1,12 @@
+# The cluster wildcard only covers *.ronaldlokers.nl.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: git-lokilabs-nl
+spec:
+  secretName: git-lokilabs-nl-tls
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - git.lokilabs.nl
