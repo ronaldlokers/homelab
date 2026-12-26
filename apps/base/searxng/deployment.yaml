@@ -22,7 +22,7 @@ spec:
         fsGroup: 977
       containers:
         - name: searxng
-          image: docker.io/searxng/searxng:2026.12.22-3293be4ab
+          image: docker.io/searxng/searxng:2026.12.26-b034a411c
           ports:
             - name: http
               containerPort: 8080
