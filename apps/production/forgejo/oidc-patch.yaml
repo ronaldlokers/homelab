@@ -8,6 +8,17 @@ metadata:
 spec:
   template:
     spec:
+      containers:
+        # Authentik is the only way in. git over HTTPS takes an access token.
+        # If authentik is gone, revert these to get password login back.
+        - name: forgejo
+          env:
+            - name: GITEA__service__ENABLE_INTERNAL_SIGNIN
+              value: "false"
+            - name: GITEA__service__ENABLE_BASIC_AUTHENTICATION
+              value: "false"
+            - name: GITEA__openid__ENABLE_OPENID_SIGNIN
+              value: "false"
       initContainers:
         - name: oidc-source
           # Keep in step with the forgejo container in the base.
@@ -23,7 +34,7 @@ spec:
               else set -- add-oauth; tries=30; fi
               # A new source waits for authentik to publish the application. In
               # the end it only warns: authentik being down must not keep
-              # Forgejo from starting. Password login still works.
+              # Forgejo from starting.
               until forgejo admin auth "$@" --name authentik --provider openidConnect \
                 --key "$OIDC_CLIENT_ID" --secret "$OIDC_CLIENT_SECRET" \
                 --scopes email --scopes profile \
