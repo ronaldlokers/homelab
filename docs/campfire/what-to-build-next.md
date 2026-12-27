@@ -1,6 +1,6 @@
 # What to build next
 
-Decided together, ordered by value. Nothing here is built yet.
+Prioritized ideas, decisions and shipped work. Completed sections are marked; the remaining ideas follow.
 
 ## 1. Give the silent checkers a room
 
