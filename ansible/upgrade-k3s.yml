@@ -1,0 +1,119 @@
+---
+- name: Upgrade K3s servers one minor at a time
+  hosts: k3s_servers
+  gather_facts: false
+  become: true
+  serial: 1
+  any_errors_fatal: true
+  vars:
+    k3s_approved_upgrade_versions:
+      - v1.34.13+k3s1
+      - v1.35.12+k3s1
+      - v1.36.8+k3s1
+  pre_tasks:
+    - name: Require a pinned, staging-tested target version
+      ansible.builtin.assert:
+        that:
+          - k3s_target_version is defined
+          - k3s_target_version in k3s_approved_upgrade_versions
+        fail_msg: >-
+          Pass one staging-tested target with
+          --extra-vars k3s_target_version=v1.x.y+k3s1.
+
+    - name: Confirm every production node is Ready before this step
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - --context
+          - production
+          - wait
+          - --for=condition=Ready
+          - nodes
+          - --all
+          - --timeout=30s
+      delegate_to: localhost
+      become: false
+      changed_when: false
+      check_mode: false
+
+  tasks:
+    - name: Read the installed K3s version
+      ansible.builtin.command:
+        argv:
+          - /usr/local/bin/k3s
+          - --version
+      register: k3s_installed
+      changed_when: false
+      check_mode: false
+
+    - name: Ensure this step does not skip a Kubernetes minor
+      ansible.builtin.assert:
+        that:
+          - >-
+            k3s_installed.stdout.split()[2] == k3s_target_version or
+            (k3s_target_version.split('.')[1] | int) ==
+            (k3s_installed.stdout.split()[2].split('.')[1] | int + 1)
+        fail_msg: >-
+          {{ inventory_hostname }} is on {{ k3s_installed.stdout.split()[2] }};
+          target {{ k3s_target_version }} must be the same version or exactly
+          one minor newer.
+
+    - name: Download the K3s installer
+      ansible.builtin.get_url:
+        url: https://get.k3s.io
+        dest: /tmp/k3s-install.sh
+        owner: root
+        group: root
+        mode: "0700"
+      when: k3s_installed.stdout.split()[2] != k3s_target_version
+
+    - name: Install the pinned K3s version with this server's existing arguments
+      ansible.builtin.command:
+        argv:
+          - /tmp/k3s-install.sh
+      environment:
+        INSTALL_K3S_VERSION: "{{ k3s_target_version }}"
+        INSTALL_K3S_EXEC: "{{ k3s_install_exec }}"
+      when: k3s_installed.stdout.split()[2] != k3s_target_version
+
+    - name: Remove the installer
+      ansible.builtin.file:
+        path: /tmp/k3s-install.sh
+        state: absent
+
+    - name: Wait for this node to be Ready on the target version
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - --context
+          - production
+          - get
+          - node
+          - "{{ inventory_hostname }}"
+          - -o
+          - 'jsonpath={.status.conditions[?(@.type=="Ready")].status} {.status.nodeInfo.kubeletVersion}'
+      delegate_to: localhost
+      become: false
+      register: k3s_node_status
+      changed_when: false
+      retries: 60
+      delay: 10
+      until: k3s_node_status.stdout == ('True ' ~ k3s_target_version)
+      when: not ansible_check_mode
+
+    - name: Confirm the Kubernetes API is ready before the next server
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - --context
+          - production
+          - get
+          - --raw=/readyz
+      delegate_to: localhost
+      become: false
+      register: k3s_readyz
+      changed_when: false
+      retries: 30
+      delay: 5
+      until: k3s_readyz.stdout == "ok"
+      when: not ansible_check_mode

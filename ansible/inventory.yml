@@ -8,10 +8,19 @@ all:
         kube-srv-1:
           ansible_host: 10.0.40.101
           k3s_cluster_init: true
+          k3s_install_exec: >-
+            server --cluster-init --disable helm-controller
+            --tls-san=10.0.40.101 --tls-san=10.0.40.102 --tls-san=10.0.40.103
         kube-srv-2:
           ansible_host: 10.0.40.102
+          k3s_install_exec: >-
+            server --server https://10.0.40.101:6443 --disable helm-controller
+            --tls-san=10.0.40.101 --tls-san=10.0.40.102 --tls-san=10.0.40.103
         kube-srv-3:
           ansible_host: 10.0.40.103
+          k3s_install_exec: >-
+            server --server https://10.0.40.101:6443 --disable helm-controller
+            --tls-san=10.0.40.101 --tls-san=10.0.40.102 --tls-san=10.0.40.103
       vars:
         ansible_user: ronald
         ansible_python_interpreter: /usr/bin/python3
