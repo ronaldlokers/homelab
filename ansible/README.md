@@ -14,6 +14,24 @@ ansible-playbook site.yml                  # change it
 
 Idempotent, one node at a time.
 
+## Upgrading K3s
+
+The production servers use `upgrade-k3s.yml`, one node at a time. The playbook
+only accepts the versions rehearsed on local staging and stops if the target
+would skip a minor. Take and verify an on-demand B2 etcd snapshot before each
+minor step, then run one pinned version per play:
+
+```
+cd ansible
+ansible-playbook upgrade-k3s.yml --check -e k3s_target_version=v1.34.13+k3s1
+ansible-playbook upgrade-k3s.yml -e k3s_target_version=v1.34.13+k3s1
+```
+
+Confirm Flux and the workloads are healthy before repeating for `v1.35.12+k3s1`
+and `v1.36.8+k3s1`. The playbook preserves each node's server/join arguments,
+waits for the upgraded node to return Ready on the target version, and confirms
+the API is ready before proceeding.
+
 ## Not covered
 
 **Installing k3s** — the flags differ per node and a rebuild follows
