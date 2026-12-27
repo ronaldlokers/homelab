@@ -2,8 +2,8 @@
 
 The local target runs one Ubuntu 24.04 KVM guest with 4 vCPUs, 10 GiB RAM and
 a sparse 100 GiB disk. Free enough memory before booting. K3s starts at the
-production baseline v1.33.6+k3s1 for upgrade rehearsals. Treat this old release
-as isolated test infrastructure. Guest state lives on this machine.
+production baseline v1.36.8+k3s1 for upgrade rehearsals. Update this pin when
+the production K3s baseline changes. Guest state lives on this machine.
 
 ## Host preparation
 

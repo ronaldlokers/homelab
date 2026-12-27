@@ -39,7 +39,7 @@ resource "libvirt_cloudinit_disk" "seed" {
       - ${var.ssh_public_key}
     runcmd:
       - curl -fsSL https://get.k3s.io -o /run/install-k3s
-      - INSTALL_K3S_VERSION=v1.33.6+k3s1 sh /run/install-k3s server
+      - INSTALL_K3S_VERSION=v1.36.8+k3s1 sh /run/install-k3s server
   YAML
 }
 
