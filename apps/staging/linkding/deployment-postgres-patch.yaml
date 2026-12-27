@@ -13,7 +13,7 @@ spec:
           resources:
             requests:
               cpu: 25m
-          image: sissbruecker/linkding:1.46.2
+          image: sissbruecker/linkding:1.47.0
           envFrom:
             - secretRef:
                 name: linkding-oidc
