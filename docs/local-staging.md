@@ -71,17 +71,23 @@ loopback and trusts the staging CA in that profile's own NSS database.
 The regular browser and system trust store are unchanged. Close this browser
 before shutting down the VM. Public DNS stays on Proxmox.
 
-On first use, set a password for the local Authentik admin in your terminal.
-This command explicitly selects the guest. Keep the password out of Git.
+Authentik users and permissions are separate from hosted staging; they are not
+copied into this guest. On a fresh local database, set the bootstrap admin's
+password from the guest's isolated kubeconfig, then sign in and create or update
+the local account you intend to use. The blueprint-created `ronaldlokers`
+account is only for Glance and has no password or admin rights. If reusing a
+hosted identity, set its password locally from your password manager and grant
+only the local permissions it needs. Keep passwords out of Git.
 
 ```sh
 kubectl --kubeconfig terraform/staging/.local/kubeconfig -n authentik exec -it deploy/authentik-server -- ak changepassword akadmin
 ```
 
-Sign in as `akadmin` and create a local user with an email address. Add the user
-to `squirrel-users` to test Squirrel. Local identities have different IDs from
-hosted staging. Linkding offers **Login with OIDC**. Tandoor requires its own
-first admin at `https://tandoor.staging.ronaldlokers.nl/setup/` before OIDC.
+After setting the bootstrap password, sign in as `akadmin` and create or update
+the local user. Local identities have different IDs from hosted staging.
+Add the user to `squirrel-users` when testing Squirrel. Linkding offers
+**Login with OIDC**. Tandoor requires its own first admin at
+`https://tandoor.staging.ronaldlokers.nl/setup/` before OIDC.
 
 The local CA signing key is discarded after issuance. The guest serves a
 wildcard certificate for one year, replaced on startup in its last week.
