@@ -312,8 +312,8 @@ def why_stuck(ctx, name, phase=""):
     one whose pod has not been scheduled yet has no log to read at all. So the
     scan is now the first answer rather than the only one. Everything below it
     — the phase the operator was reporting when the clock ran out, the
-    Cluster's own unmet conditions, events on the Cluster, the pod's waiting
-    reason — was already there each week and thrown away.
+    Cluster's own unmet conditions, events on the Cluster and its pods, the
+    pod's waiting reason — was already there each week and thrown away.
 
     Ordered most specific first: an accusation beats a location, and a
     location beats silence.
@@ -343,6 +343,19 @@ def why_stuck(ctx, name, phase=""):
     # Nothing accused anything. Say where it had got to, which for a WAL replay
     # that simply needs longer than READY_TIMEOUT is the whole answer.
     where = [f"operator phase {phase!r}"] if phase else []
+
+    # A primary can have no postgres log yet because its pod never started.
+    # Cluster events do not include scheduler, image-pull, or volume errors on
+    # that child pod, so collect the latest warning before cleanup removes it.
+    for pod in pods:
+        pod_events = kubectl(ctx, "get", "events", "-n", "database",
+                             "--field-selector", f"type=Warning,involvedObject.name={pod}",
+                             "--sort-by=.lastTimestamp",
+                             "-o", "jsonpath={range .items[*]}{.reason}: {.message}\\n{end}",
+                             check=False, timeout=60)
+        recent = [line.strip() for line in pod_events.splitlines() if line.strip()]
+        if recent:
+            where.append(f"{pod} event {recent[-1][:140]}")
 
     conditions = kubectl(ctx, "get", "cluster", name, "-n", "database",
                          "-o", "jsonpath={.status.conditions}", check=False)
