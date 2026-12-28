@@ -10,8 +10,19 @@ spec:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
         - glance.staging.ronaldlokers.nl
+        - traefik.staging.ronaldlokers.nl
   rules:
     - host: glance.staging.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: authentik-server
+                port:
+                  number: 80
+            path: /outpost.goauthentik.io
+            pathType: Prefix
+    - host: traefik.staging.ronaldlokers.nl
       http:
         paths:
           - backend:

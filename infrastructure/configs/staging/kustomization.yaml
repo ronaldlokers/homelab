@@ -8,6 +8,7 @@ resources:
   - traefik-default-cert.yaml
   - traefik-https-redirect-middleware.yaml
   - traefik-helmchartconfig.yaml
+  - traefik-dashboard.yaml
   # traefik-staging-identity-middleware.yaml was here until 25 August 2026. It
   # injected the identity header the staging pile needed to render, which meant
   # the staging pile had no authentication at all. Squirrel does its own OIDC
