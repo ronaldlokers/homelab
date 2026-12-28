@@ -4,3 +4,4 @@ namespace: external-services
 resources:
   - namespace.yaml
   - proxmox/
+  - home-assistant/

@@ -1,0 +1,26 @@
+# HTTPS in front of Home Assistant, so browsers and the companion app allow the
+# microphone (doorbell two-way audio). LAN only: it opens the front door lock.
+# Home Assistant must trust the node IPs (10.0.40.101-103) as proxies.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: home-assistant
+  namespace: external-services
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd,kube-system-local-network-only@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: ha.ronaldlokers.nl
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: home-assistant
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - ha.ronaldlokers.nl
