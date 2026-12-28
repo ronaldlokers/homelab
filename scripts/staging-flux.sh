@@ -13,7 +13,7 @@ cluster=../../clusters/staging
 kubectl apply --server-side -f "$cluster/flux-system/gotk-components.yaml"
 kubectl wait --for=condition=Established crd/kustomizations.kustomize.toolkit.fluxcd.io --timeout=90s
 # Infrastructure policies target these namespaces before apps can reconcile.
-for ns in gatus homepage monitoring nightscout; do
+for ns in gatus monitoring nightscout; do
   kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f -
 done
 # Barman includes Certificates in the same Flux bundle that installs their CRDs.
