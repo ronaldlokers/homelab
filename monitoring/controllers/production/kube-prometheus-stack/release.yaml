@@ -140,13 +140,13 @@ spec:
           root_url: https://grafana.ronaldlokers.nl
         auth.generic_oauth:
           enabled: true
-          name: authentik
+          name: lokilabs
           client_id: $__env{GF_AUTH_GENERIC_OAUTH_CLIENT_ID}
           client_secret: $__env{GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET}
           scopes: openid email profile
-          auth_url: https://authentik.ronaldlokers.nl/application/o/authorize/
-          token_url: https://authentik.ronaldlokers.nl/application/o/token/
-          api_url: https://authentik.ronaldlokers.nl/application/o/userinfo/
+          auth_url: https://login.lokilabs.net/application/o/authorize/
+          token_url: https://login.lokilabs.net/application/o/token/
+          api_url: https://login.lokilabs.net/application/o/userinfo/
           # Everyone who gets in is an admin. This is a single-operator
           # homelab, and a viewer-by-default rule would mean logging in and
           # then not being able to do anything, with no second person to
