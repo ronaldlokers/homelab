@@ -1,7 +1,7 @@
 # Staging reaches its authentik the long way round, and it has to.
 #
 # The base policy admits Traefik's *pods* on 8443, which is right for
-# production: `authentik.ronaldlokers.nl` resolves to a MetalLB VIP, the packet
+# production: `login.lokilabs.net` resolves to a MetalLB VIP, the packet
 # is DNATed to a Traefik pod, and NetworkPolicy egress is evaluated against
 # that post-DNAT destination.
 #
