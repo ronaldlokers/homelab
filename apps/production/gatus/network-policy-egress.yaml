@@ -1,6 +1,6 @@
 # Production Gatus checks in-cluster services directly (the external VIP isn't
 # reachable pod->VIP from inside), so it needs egress to the monitored app
-# namespaces on their service ports, plus the Proxmox backend host. External
+# namespaces on their service ports, plus the Proxmox and Home Assistant hosts. External
 # targets on 443 (lokilabs) are covered by the base allow-egress-monitoring.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -31,6 +31,12 @@ spec:
       ports:
         - protocol: TCP
           port: 8006 # proxmox backend
+    - to:
+        - ipBlock:
+            cidr: 10.0.40.2/32
+      ports:
+        - protocol: TCP
+          port: 8123 # home assistant
     # Grafana is checked on its Service rather than through the ingress, and
     # deliberately so. Its router carries the local-network-only middleware,
     # which sees a pod address for an in-cluster prober and answers 403 — so

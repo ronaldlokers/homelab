@@ -290,6 +290,19 @@ endpoints:
       - "[CERTIFICATE_EXPIRATION] > 240h"
     alerts:
       - type: custom
+  # Checked at the backend host directly: ha.ronaldlokers.nl is LAN-only, so a
+  # pod gets 403. manifest.json needs no token, and the name in the body proves
+  # it is Home Assistant answering. Replaces the start/stop automations in Home
+  # Assistant, which could not report a crash or power loss.
+  - name: home-assistant
+    group: infrastructure
+    url: "http://10.0.40.2:8123/manifest.json"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].name == Home Assistant"
+    alerts:
+      - type: custom
   - name: proxmox
     group: infrastructure
     # Checked at the backend host directly — the ingress VIP isn't reachable from
