@@ -5,6 +5,15 @@ metadata:
 spec:
   template:
     spec:
+      # The init container reads the same app.ini, which names the signing key
+      # once the app has started with it: without the mount, `forgejo migrate`
+      # fails and no restart gets past it.
+      initContainers:
+        - name: oidc-source
+          volumeMounts:
+            - name: signing
+              mountPath: /etc/forgejo-signing
+              readOnly: true
       containers:
         - name: forgejo
           env:
