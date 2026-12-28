@@ -7,9 +7,13 @@ resources:
   - certificate.yaml
   - ingress.yaml
   - forgejo-oidc-secret.yaml
+  - forgejo-signing-secret.yaml
   - network-policy-oidc.yaml
 patches:
   - path: oidc-patch.yaml
+  # Forgejo signs the commits it creates itself (merges, web edits) with an SSH
+  # key. MERGES is `always`: the default only signs on top of signed commits.
+  - path: signing-patch.yaml
   - target:
       kind: Deployment
     patch: |-

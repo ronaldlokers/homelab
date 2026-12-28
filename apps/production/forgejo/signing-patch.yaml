@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo
+spec:
+  template:
+    spec:
+      containers:
+        - name: forgejo
+          env:
+            - name: GITEA__repository_0X2E_signing__FORMAT
+              value: ssh
+            - name: GITEA__repository_0X2E_signing__SIGNING_KEY
+              value: /etc/forgejo-signing/signing.pub
+            - name: GITEA__repository_0X2E_signing__SIGNING_NAME
+              value: Forgejo
+            - name: GITEA__repository_0X2E_signing__SIGNING_EMAIL
+              value: forgejo@lokilabs.nl
+            - name: GITEA__repository_0X2E_signing__MERGES
+              value: always
+            - name: GITEA__repository_0X2E_signing__CRUD_ACTIONS
+              value: always
+          volumeMounts:
+            - name: signing
+              mountPath: /etc/forgejo-signing
+              readOnly: true
+      volumes:
+        - name: signing
+          secret:
+            secretName: forgejo-signing
+            defaultMode: 0440
