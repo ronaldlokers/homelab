@@ -24,13 +24,13 @@ spec:
             - name: LD_ENABLE_OIDC
               value: "True"
             - name: OIDC_OP_AUTHORIZATION_ENDPOINT
-              value: "https://authentik.ronaldlokers.nl/application/o/authorize/"
+              value: "https://login.lokilabs.net/application/o/authorize/"
             - name: OIDC_OP_TOKEN_ENDPOINT
-              value: "https://authentik.ronaldlokers.nl/application/o/token/"
+              value: "https://login.lokilabs.net/application/o/token/"
             - name: OIDC_OP_USER_ENDPOINT
-              value: "https://authentik.ronaldlokers.nl/application/o/userinfo/"
+              value: "https://login.lokilabs.net/application/o/userinfo/"
             - name: OIDC_OP_JWKS_ENDPOINT
-              value: "https://authentik.ronaldlokers.nl/application/o/linkding-production/jwks/"
+              value: "https://login.lokilabs.net/application/o/linkding-production/jwks/"
             # The documented default is "oidc email profile", which is a typo
             # for the standard scope name — a request for "oidc" gets no
             # identity claims back.
