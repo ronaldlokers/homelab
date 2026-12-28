@@ -443,13 +443,15 @@ fi
 # ---------------------------------------------------------------------------
 
 echo "INFO - Checking the scheduled-script copies match"
-for name in netpol-check recovery-source-check restore-drill; do
+for name in netpol-check recovery-source-check pg-settings-check restore-drill; do
   if ! cmp -s "scripts/$name.py" "apps/base/$name/$name.py"; then
     printf "\nERROR - scripts/%s.py and apps/base/%s/%s.py differ\n" "$name" "$name" "$name"
     echo "  cp scripts/$name.py apps/base/$name/$name.py"
     exit 1
   fi
 done
+
+python3 scripts/pg-settings-check.py --self-test
 
 # ---------------------------------------------------------------------------
 # Nothing a cluster runs may be untagged.

@@ -23,6 +23,7 @@ resources:
   - gatus
   - netpol-check
   - recovery-source-check
+  - pg-settings-check
   - tandoor
 
 # One tag for every stringer workload in this cluster. Its own rather than

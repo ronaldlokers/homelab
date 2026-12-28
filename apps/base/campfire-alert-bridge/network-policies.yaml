@@ -53,9 +53,9 @@ spec:
           port: 8080
 ---
 # The scheduled checks file findings at /check. Their own namespaces have no
-# policies at all, so only this half needs saying — and it names the two
-# namespaces rather than allowing the cluster, because "anything may post to
-# the bridge" is how a room ends up with something nobody scheduled.
+# policies at all, so only this half needs saying — and it names the source
+# namespaces explicitly rather than allowing the cluster, because "anything
+# may post to the bridge" is how a room ends up with something nobody scheduled.
 #
 # Staging's copies of these checks arrive the other way, through the LAN-only
 # ingress, and are already covered by allow-ingress-from-traefik.
@@ -78,6 +78,9 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: recovery-source-check
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: pg-settings-check
       ports:
         - protocol: TCP
           port: 8080
