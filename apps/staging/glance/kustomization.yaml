@@ -4,5 +4,5 @@ namespace: glance
 resources:
   - ../../base/glance
   - ingress.yaml
-  - traefik-api-egress.yaml
+  - traefik-metrics-egress.yaml
   - config-secret.yaml
