@@ -197,7 +197,7 @@ PY
 # Secret carrying a data payload must be SOPS-encrypted.
 #
 # A Secret with no data/stringData is fine in plaintext — the only one here is
-# homepage's kubernetes.io/service-account-token, whose payload Kubernetes
+# runtime-generated service-account tokens, whose payload Kubernetes
 # populates at runtime.
 # ---------------------------------------------------------------------------
 
@@ -383,7 +383,7 @@ if findings:
     for file, kind, where, value in findings:
         print("  %s  (%s)  %s = %s…" % (file, kind, where, value[:6]))
     print("\n  Move the value into a SOPS-encrypted Secret and reference it")
-    print("  from the manifest — see apps/production/homepage for the pattern.")
+    print("  from the manifest — see apps/production/glance for the pattern.")
     sys.exit(1)
 PY
 

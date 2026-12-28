@@ -202,7 +202,8 @@ The k3d load balancer distributes traffic internally to pods.
 DNS records point to a single virtual IP provided by MetalLB:
 - `linkding.ronaldlokers.nl` → 10.0.40.100
 - `longhorn.ronaldlokers.nl` → 10.0.40.100
-- `homepage.ronaldlokers.nl` → 10.0.40.100
+- `glance.ronaldlokers.nl` → 10.0.40.100
+- `traefik.ronaldlokers.nl` → 10.0.40.100
 - `grafana.ronaldlokers.nl` → 10.0.40.100
 
 MetalLB provides a single stable IP address with automatic failover:
@@ -302,7 +303,7 @@ Both environments implement **zero-trust network security** using Kubernetes Net
 - Database connectivity (app → PostgreSQL)
 - Monitoring (Prometheus scraping)
 - Internet egress (controlled per namespace)
-- Homepage dashboard access (internal service APIs)
+- Glance dashboard and internal service checks
 - Database operator (Kubernetes API access)
 - Immich microservices (internal communication)
 - Loki logging (S3 storage and ring membership)

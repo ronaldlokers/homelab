@@ -82,7 +82,7 @@ Allowing egress traffic:
 
 **Fix**: Add DNS policy to namespace
 ```bash
-# Apply the allow-dns policy. App namespaces (commafeed, homepage, immich,
+# Apply the allow-dns policy. App namespaces (commafeed, immich,
 # linkding, nightscout, ntfy, pgadmin, speedtest) own theirs in
 # apps/base/<app>/network-policies.yaml; database and monitoring's live in
 # infrastructure/configs/base/network-policies/allow-dns.yaml

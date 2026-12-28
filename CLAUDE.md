@@ -235,7 +235,7 @@ All resources follow **base/overlay pattern**:
 ### Applications
 
 1. **Commafeed** - Self-hosted RSS reader
-2. **Homepage** - Application dashboard
+2. **Glance** - Application dashboard
 3. **Immich** - Photo/video management (external NFS library mount)
 4. **Linkding** - Bookmark manager
 5. **Nightscout** - CGM remote monitoring (uses FerretDB for MongoDB compatibility)

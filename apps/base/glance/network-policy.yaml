@@ -47,7 +47,7 @@ spec:
             cidr: 10.0.40.52/32
       ports:
         - port: 443
-    # Production rewrites the ingress VIP to Traefik before enforcing egress.
+    # Glance checks the in-cluster Traefik API and production VIP.
     - to:
         - namespaceSelector:
             matchLabels:
@@ -56,6 +56,7 @@ spec:
             matchLabels:
               app.kubernetes.io/name: traefik
       ports:
+        - port: 8080
         - port: 8443
     - to:
         - namespaceSelector:

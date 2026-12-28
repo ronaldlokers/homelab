@@ -39,8 +39,8 @@ It is applied via a targeted patch in each app's overlay kustomization.
 
 | Environment | Annotated workloads |
 |---|---|
-| staging | `homepage`, `linkding`, `nightscout`, `ferretdb`, `pgadmin4` |
-| production | `cloudflared`, `gatus`, `homepage`, `linkding`, `ferretdb`, `nightscout`, `ntfy`, `pgadmin4`, `speedtest` |
+| staging | `linkding`, `nightscout`, `ferretdb`, `pgadmin4` |
+| production | `cloudflared`, `gatus`, `linkding`, `ferretdb`, `nightscout`, `ntfy`, `pgadmin4`, `speedtest` |
 
 Not annotated, deliberately: `commafeed` references no ConfigMap or Secret at all, and `gatus` on staging consumes only its hashed ConfigMap (production `gatus` additionally reads the `gatus-alerting` secret via `envFrom`, so it is annotated there).
 

@@ -13,7 +13,7 @@ This document inventories the components declared for the homelab clusters. Link
 - Applications
   - [Campfire](./applications/campfire.md)
   - [Commafeed](./applications/commafeed.md)
-  - [Homepage](./applications/homepage.md)
+  - [Glance](./applications/glance.md)
   - [Immich](./applications/immich.md)
   - [Linkding](./applications/linkding.md)
   - [Nightscout](./applications/nightscout.md)
@@ -52,7 +52,7 @@ Staging has two runtimes: the hosted Proxmox k3d cluster and an on-demand KVM/K3
 | Forgejo | ❌ | ✅ | Git hosting |
 | Gatus | ✅ | ✅ | Endpoint monitoring |
 | Glance | ✅ | ✅ | Dashboard |
-| Homepage | ✅ | ✅ | Application dashboard |
+| Glance | ✅ | ✅ | Application dashboard; production protected by Authentik |
 | Immich | ❌ | ✅ | Photo and video management; its staging overlay is intentionally excluded |
 | Linkding | ✅ | ✅ | Bookmark manager |
 | Nightscout | ✅ | ✅ | CGM remote monitoring |

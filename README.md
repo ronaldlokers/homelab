@@ -26,7 +26,7 @@ This repository contains the complete infrastructure and application configurati
 | Service | Staging | Production |
 |---------|---------|------------|
 | **Commafeed** | [commafeed.staging.ronaldlokers.nl](https://commafeed.staging.ronaldlokers.nl) | [commafeed.ronaldlokers.nl](https://commafeed.ronaldlokers.nl) |
-| **Homepage** | [homepage.staging.ronaldlokers.nl](https://homepage.staging.ronaldlokers.nl) | [homepage.ronaldlokers.nl](https://homepage.ronaldlokers.nl) |
+| **Glance** | [glance.staging.ronaldlokers.nl](https://glance.staging.ronaldlokers.nl) | [glance.ronaldlokers.nl](https://glance.ronaldlokers.nl) |
 | **Immich** | [immich.staging.ronaldlokers.nl](https://immich.staging.ronaldlokers.nl) | [immich.ronaldlokers.nl](https://immich.ronaldlokers.nl) |
 | **Linkding** | [linkding.staging.ronaldlokers.nl](https://linkding.staging.ronaldlokers.nl) | [linkding.ronaldlokers.nl](https://linkding.ronaldlokers.nl) |
 | **Nightscout** | [nightscout.staging.ronaldlokers.nl](https://nightscout.staging.ronaldlokers.nl) | [nightscout.ronaldlokers.nl](https://nightscout.ronaldlokers.nl) |
@@ -75,7 +75,7 @@ Runs in a Sipeed NanoCluster with Raspberry Pi CM5 modules:
 - **Logging**: [Loki](https://grafana.com/oss/loki/) + [Grafana Alloy](https://grafana.com/oss/alloy/) - Log aggregation and querying (staging)
 - **Applications**:
   - [Commafeed](https://www.commafeed.com/) - Self-hosted RSS reader
-  - [Homepage](https://gethomepage.dev/) - Modern application dashboard
+  - [Glance](https://github.com/glanceapp/glance) - Application dashboard
   - [Immich](https://immich.app/) - Self-hosted photo and video management
   - [Linkding](https://github.com/sissbruecker/linkding) - Bookmark manager
   - [Nightscout](https://nightscout.github.io/) - CGM remote monitoring for diabetes management
@@ -138,7 +138,7 @@ Runs in a Sipeed NanoCluster with Raspberry Pi CM5 modules:
 ├── infrastructure/
 │   ├── controllers/       # Core services (cert-manager, cloudnative-pg, longhorn, metallb, renovate)
 │   └── configs/          # Infrastructure configuration (issuers, database clusters, middlewares)
-├── apps/                 # Applications (linkding, homepage)
+├── apps/                 # Applications (Glance, Linkding)
 ├── monitoring/           # Observability (kube-prometheus-stack, dashboards)
 └── docs/                 # Documentation
 ```
