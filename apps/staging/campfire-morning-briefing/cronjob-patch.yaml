@@ -15,6 +15,11 @@
 #
 # No CAMPFIRE_URL at all: with none set the beat would file to stdout, and it
 # is filing through a bridge instead.
+# Staging is on-demand, so keep the Job template but suspend its daily clock;
+# release checks can still run one copy with `kubectl create job --from=cronjob`.
+- op: add
+  path: /spec/suspend
+  value: true
 - op: replace
   path: /spec/jobTemplate/spec/template/spec/containers/0/env
   value:
