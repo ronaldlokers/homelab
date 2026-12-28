@@ -25,7 +25,6 @@ resources:
   - confetti
   - forgejo
   - gatus
-  - homepage
   - glance
   - immich
   - linkding

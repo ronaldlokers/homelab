@@ -5,7 +5,7 @@
 - **Severity**: High (prevents pod startup)
 - **Estimated Time to Resolve**: 10 minutes
 - **Symptoms**: Pods crash with "too many open files" errors
-- **Affected Components**: Any pod using file watching (Loki, Alloy, FerretDB, Homepage, etc.)
+- **Affected Components**: Any pod using file watching (Loki, Alloy, FerretDB, and application pods)
 - **Environment**: k3d staging cluster (Docker-based)
 - **Prerequisites**: SSH access to k3d host VM
 
@@ -137,7 +137,6 @@ kubectl delete pods -n monitoring -l app.kubernetes.io/name=alloy
 kubectl delete pods -n monitoring -l app.kubernetes.io/name=loki
 
 # Restart other affected apps
-kubectl delete pods -n homepage -l app.kubernetes.io/name=homepage
 kubectl delete pods -n nightscout -l app.kubernetes.io/name=ferretdb
 
 # Wait for pods to restart and stabilize
@@ -210,7 +209,6 @@ Each of these applications watches files/directories:
 
 - **Loki**: ~500 watches per component (read, write, backend)
 - **Alloy**: ~300 watches (monitoring pod logs, configs)
-- **Homepage**: ~200 watches (config files, icons)
 - **Kubernetes system components**: kubelet, container runtime
 
 **Total needed**: 3,000-5,000+ watches

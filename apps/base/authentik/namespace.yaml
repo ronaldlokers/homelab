@@ -11,7 +11,7 @@ metadata:
     # target sits DOWN — the metrics endpoint answers fine from inside the
     # namespace, and Prometheus simply cannot reach it.
     #
-    # It also admits homepage and gatus, which is wanted: homepage links to
+    # It also admits Glance and gatus, which is wanted: Glance links to
     # authentik, and gatus should be able to check it internally as well as
     # through the ingress.
     homelab.io/app: "true"

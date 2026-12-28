@@ -37,7 +37,7 @@ Our implementation follows **zero-trust principles**:
         ┌────────────────┼────────────────────────────┐
         │                │                             │
    ┌────▼─────┐    ┌────▼──────┐              ┌──────▼──────┐
-   │ Homepage │    │  Linkding │              │   Grafana   │
+   │  Glance  │    │  Linkding │              │   Grafana   │
    │          │    │           │              │ (monitoring)│
    └────┬─────┘    └────┬──────┘              └──────┬──────┘
         │               │                             │
@@ -61,13 +61,13 @@ Our implementation follows **zero-trust principles**:
 
 NetworkPolicies are split across two layers, matching the repo's base/overlay convention:
 
-- **`apps/base/<app>/network-policies.yaml`** — everything owned by a single application: its default-deny pair, DNS egress, Traefik ingress, homepage ingress, Prometheus scrape ingress, database egress, internet egress, and any app-internal rules (e.g. Immich's Valkey/ML sidecars). This file is a `kustomization.yaml` resource alongside the app's `namespace.yaml`, `deployment.yaml`, etc., so the policy's lifecycle is tied to the app: it only renders in an environment if the app itself is deployed there (e.g. ntfy and speedtest are production-only, so their policies never render on staging).
+- **`apps/base/<app>/network-policies.yaml`** — everything owned by a single application: its default-deny pair, DNS egress, Traefik ingress, Prometheus scrape ingress, database egress, internet egress, and any app-internal rules (e.g. Immich's Valkey/ML sidecars). This file is a `kustomization.yaml` resource alongside the app's `namespace.yaml`, `deployment.yaml`, etc., so the policy's lifecycle is tied to the app: it only renders in an environment if the app itself is deployed there (e.g. ntfy and speedtest are production-only, so their policies never render on staging).
 - **`infrastructure/configs/base/network-policies/`** — cross-cutting policies that don't belong to one app: the `database` and `monitoring` namespaces' own default-deny/DNS/ingress/egress rules, the database's `allow-apps-ingress` rule, and Prometheus's bulk scrape-egress rule.
 
 Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.yaml`) let the cross-cutting policies reference "all apps" without enumerating names:
 
-- `homelab.io/app: "true"` — every app namespace. Used by homepage's egress-to-apps rule and Prometheus's scrape-egress rule.
-- `homelab.io/needs-database: "true"` — only the apps that talk to PostgreSQL (all apps except homepage and ntfy). Used by the database namespace's `allow-apps-ingress` rule.
+- `homelab.io/app: "true"` — every app namespace. Used by Prometheus's scrape-egress rule.
+- `homelab.io/needs-database: "true"` — only the apps that talk to PostgreSQL (all apps except ntfy). Used by the database namespace's `allow-apps-ingress` rule.
 
 ## Implemented NetworkPolicies
 
@@ -115,7 +115,7 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 - immich → database:5432 (PostgreSQL)
 
 **Ingress to database namespace** (`infrastructure/configs/base/network-policies/allow-apps-to-database.yaml`):
-- From any namespace labeled `homelab.io/needs-database: "true"` — currently the six apps above. homepage and ntfy don't carry this label and have no path to the database.
+- From any namespace labeled `homelab.io/needs-database: "true"` — currently the six apps above. ntfy does not carry this label and have no path to the database.
 
 **Why needed**: Applications persist data in PostgreSQL databases.
 
@@ -140,7 +140,6 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 **Traffic allowed** (each app's `allow-internet-egress` rule lives in its own `apps/base/<app>/network-policies.yaml`; pgadmin has none since it needs no internet access):
 - All application pods → Internet (0.0.0.0/0) on ports 80, 443
 - **Excludes** private networks: 172.16.0.0/12, 192.168.0.0/16 (10.0.0.0/8 varies per namespace)
-- **Homepage** → Internet including 10.0.0.0/8 on ports 80, 443, 8006 (for Proxmox at 10.0.40.20)
 - Database namespace → Internet on port 443 (Backblaze B2 backups; stays in `infrastructure/configs/base/network-policies/allow-egress-internet.yaml`)
 - Monitoring namespace → Internet on ports 80, 443 (webhooks, external queries; same base file)
 
@@ -151,37 +150,12 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 - Nightscout: Fetch CGM data
 - Commafeed: Fetch RSS feeds
 - Linkding: Fetch bookmark metadata
-- Homepage: Check external service status
-- Alertmanager: Send webhook notifications to external services (in-cluster ntfy delivery is covered by its own policy, see §11)
+- Alertmanager: Send webhook notifications to external services (in-cluster ntfy delivery is covered by its own policy, see §10)
 - PostgreSQL: Backup to Backblaze B2
 
 **Security note**: Private networks are excluded to prevent pods from reaching internal infrastructure directly.
 
-### 7. Allow Homepage to Apps
-
-**Purpose**: Enable Homepage dashboard to connect to internal services for status widgets.
-
-**Location**: the egress side (`allow-homepage-to-apps-egress`) lives in `apps/base/homepage/network-policies.yaml`; the ingress side (`allow-homepage-ingress`) lives in each destination app's own `apps/base/<app>/network-policies.yaml`.
-
-**Traffic allowed**:
-- Homepage → any namespace labeled `homelab.io/app: "true"` (ports 80, 443, 2283, 3000, 3003, 8006, 8080) plus kube-system explicitly (Traefik)
-- Per-app ingress rules further restrict which ports each app actually accepts from homepage:
-  - immich (ports 2283, 3003)
-  - speedtest (port 80)
-  - linkding (port 80)
-  - nightscout (ports 80, 1337)
-  - commafeed (port 80)
-  - ntfy (port 80)
-  - pgadmin (port 80)
-  - monitoring/Grafana (ports 80, 3000; stays in `infrastructure/configs/base/network-policies/allow-monitoring.yaml`)
-
-**Why needed**: Homepage widgets query service APIs to show status, metrics, and health information on the dashboard.
-
-**Security note**: Homepage has broader access than typical apps because it's a monitoring dashboard that needs to query many services.
-
-**Special case - Proxmox**: Homepage's Proxmox widget connects via the `allow-internet-egress` policy (port 8006 to 10.0.40.20), not through namespace selectors, because Proxmox is an external service outside the cluster.
-
-### 8. Allow Database to Kubernetes API (`allow-database-to-k8s-api.yaml`)
+### 7. Allow Database to Kubernetes API (`allow-database-to-k8s-api.yaml`)
 
 **Purpose**: Enable CloudNative-PG operator to manage PostgreSQL clusters.
 
@@ -197,7 +171,7 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 
 **Security note**: Limited to database namespace only. Required for operator functionality.
 
-### 9. Allow Immich Internal Communication
+### 8. Allow Immich Internal Communication
 
 **Purpose**: Enable Immich microservices to communicate within the same namespace.
 
@@ -218,7 +192,7 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 
 **Security note**: Pod selectors ensure only specific components can communicate (e.g., server can access valkey, but valkey cannot initiate connections to server).
 
-### 10. Allow Loki to S3 Storage (`allow-loki-to-s3.yaml`)
+### 9. Allow Loki to S3 Storage (`allow-loki-to-s3.yaml`)
 
 **Purpose**: Enable Loki write components to store logs in S3-compatible object storage.
 
@@ -235,7 +209,7 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 
 **Security note**: Only Loki write components need S3 access. Read components fetch from S3 through write components.
 
-### 11. Alerting Paths to ntfy
+### 10. Alerting Paths to ntfy
 
 **Purpose**: Deliver Alertmanager and Flux notifications to the in-cluster ntfy service.
 
@@ -278,7 +252,6 @@ Two shared labels on each app's `Namespace` (set in `apps/base/<app>/namespace.y
 - ❌ App pod → Internal infrastructure without explicit allow (private networks 10.x, 172.16.x, 192.168.x)
 - ❌ Database pod → App pod (only app → database is allowed, not bidirectional)
 - ❌ Database pod → Internet (except HTTPS port 443 for Backblaze B2 backups and Kubernetes API)
-- ❌ Homepage → Services not in allowed namespaces
 - ❌ Immich components → Other namespaces (except database)
 
 ## Adding a New Application
@@ -300,7 +273,7 @@ metadata:
     homelab.io/needs-database: "true"
 ```
 
-`homelab.io/app` makes the namespace a valid destination for homepage's status checks and a valid Prometheus scrape target automatically — no other file needs editing for those two things. `homelab.io/needs-database` opens the database namespace's ingress rule to it.
+`homelab.io/app` makes the namespace a valid Prometheus scrape target automatically — no other file needs editing for that. `homelab.io/needs-database` opens the database namespace's ingress rule to it.
 
 ### 2. Create `apps/base/your-new-app/network-policies.yaml`
 
@@ -367,24 +340,6 @@ spec:
             matchLabels:
               app.kubernetes.io/name: traefik
 ---
-# Only if the app should show up on the homepage dashboard:
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: allow-homepage-ingress
-  namespace: your-new-app
-spec:
-  podSelector: {}
-  policyTypes:
-    - Ingress
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: homepage
-      ports:
-        - protocol: TCP
-          port: 80  # match your app's actual port
 ---
 # Only if the app exposes Prometheus metrics:
 apiVersion: networking.k8s.io/v1
@@ -571,7 +526,7 @@ kubectl exec -n linkding <pod-name> -- nslookup kubernetes.default
 kubectl exec -n linkding <pod-name> -- nc -zv postgresql-cluster.database 5432
 
 # Test lateral movement (should FAIL)
-kubectl exec -n linkding <pod-name> -- nc -zv some-service.homepage 80
+kubectl exec -n linkding <pod-name> -- nc -zv some-service.glance 80
 
 # Test internet (should work)
 kubectl exec -n linkding <pod-name> -- curl -I https://google.com

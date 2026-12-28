@@ -89,7 +89,7 @@ alerting:
 # means renewal has been failing for a fortnight.
 endpoints:
   # First, because everything under it depends on it: authentik down means
-  # Grafana, Immich, Linkding, Homepage and Squirrel all refuse to log anyone
+  # Grafana, Immich, Linkding and Squirrel all refuse to log anyone
   # in, and until now the dashboard stayed green through it. Staging has
   # checked authentik since it was deployed; production never got the entry.
   #
@@ -136,15 +136,6 @@ endpoints:
   - name: commafeed
     group: homelab
     url: "https://commafeed.ronaldlokers.nl"
-    interval: 60s
-    conditions:
-      - "[STATUS] < 400"
-      - "[CERTIFICATE_EXPIRATION] > 336h"
-    alerts:
-      - type: custom
-  - name: homepage
-    group: homelab
-    url: "https://homepage.ronaldlokers.nl"
     interval: 60s
     conditions:
       - "[STATUS] < 400"

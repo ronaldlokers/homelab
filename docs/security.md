@@ -236,18 +236,6 @@ Renovate GitHub token for automated dependency updates.
 **Contents**:
 - `RENOVATE_TOKEN`: GitHub personal access token with repository write permissions
 
-### homepage/homepage-env
-
-Homepage widget credentials.
-
-**Location**:
-- Staging: `apps/staging/homepage/homepage-env-secret.yaml`
-- Production: `apps/production/homepage/homepage-env-secret.yaml`
-
-**Contents**:
-- `HOMEPAGE_VAR_GRAFANA_USER`: Grafana admin username
-- `HOMEPAGE_VAR_GRAFANA_PASSWORD`: Grafana admin password
-
 ## Auto-Generated Secrets
 
 These secrets are automatically created by controllers and should not be manually managed.

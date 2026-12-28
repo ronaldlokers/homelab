@@ -63,5 +63,5 @@
 - Unlimited request body size for photo uploads
 
 **Integration**:
-- Homepage widget displays library statistics
+- Glance displays library statistics
 - API key authentication for widget integration

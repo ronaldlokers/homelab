@@ -52,8 +52,8 @@ scraper traffic — which is what gets an instance CAPTCHA'd by upstream engines
 
 Visit the instance once and use the browser's "add search engine" affordance;
 SearXNG serves `/opensearch.xml` for exactly this. Firefox offers it from the
-address bar menu, Chromium picks it up automatically after a visit. Homepage's
-search box and quicklaunch are already pointed at the production instance.
+address bar menu, Chromium picks it up automatically after a visit. Glance's
+search widget and quicklaunch are already pointed at the production instance.
 
 **When results get worse**
 

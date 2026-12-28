@@ -11,7 +11,7 @@ spec:
     - Ingress
   ingress:
     # Any app namespace that needs database access (see homelab.io/needs-database
-    # label on apps/base/*/namespace.yaml — homepage and ntfy do not have it)
+    # label on apps/base/*/namespace.yaml — ntfy does not have it)
     - from:
         - namespaceSelector:
             matchLabels:

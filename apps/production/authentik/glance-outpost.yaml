@@ -9,8 +9,19 @@ spec:
   tls:
     - hosts:
         - glance.ronaldlokers.nl
+        - traefik.ronaldlokers.nl
   rules:
     - host: glance.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: authentik-server
+                port:
+                  number: 80
+            path: /outpost.goauthentik.io
+            pathType: Prefix
+    - host: traefik.ronaldlokers.nl
       http:
         paths:
           - backend:

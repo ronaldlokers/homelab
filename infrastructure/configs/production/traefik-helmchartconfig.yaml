@@ -61,7 +61,7 @@ spec:
         externalTrafficPolicy: Local
     deployment:
       kind: DaemonSet
-    # Traefik's read-only API, for homepage's widget. Passed as an argument
+    # Traefik's read-only API, for Glance's in-cluster status check. Passed as an argument
     # because `api.insecure` is Traefik's own setting, not a chart value — the
     # chart accepts and drops it silently.
     #

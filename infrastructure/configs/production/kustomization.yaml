@@ -6,7 +6,6 @@ resources:
   - allow-campfire-to-nightscout.yaml
   - allow-gatus-to-grafana.yaml
   - allow-glance-monitoring.yaml
-  - allow-homepage-widget-targets.yaml
   - allow-grafana-oidc-egress.yaml
   - allow-status-bot-to-prometheus.yaml
   - cert-manager
@@ -18,11 +17,12 @@ resources:
   - tailscale
   # traefik-authentik-forward-auth-middleware.yaml was here until 26 August
   # 2026. squirrel was the only forward-auth consumer this cluster ever had and
-  # it speaks OIDC itself now, like linkding, immich, grafana and homepage. The
+  # it speaks OIDC itself now, like linkding, immich, grafana and Glance. The
   # object is deleted rather than left unused: a middleware nothing references
   # is one the next person has to prove is dead before touching anything near
   # it. Restoring it means restoring the file, which git still has.
   - traefik-default-cert.yaml
+  - traefik-dashboard.yaml
   - traefik-helmchartconfig.yaml
   - traefik-https-redirect-middleware.yaml
   - traefik-lan-or-tailnet-middleware.yaml
