@@ -12,12 +12,6 @@ rules:
   - apiGroups: ["postgresql.cnpg.io"]
     resources: [clusters]
     verbs: [get, list]
-  - apiGroups: [""]
-    resources: [pods]
-    verbs: [get, list]
-  - apiGroups: [""]
-    resources: [pods/exec]
-    verbs: [create]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -26,6 +20,34 @@ metadata:
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
+  name: pg-settings-check
+subjects:
+  - kind: ServiceAccount
+    name: pg-settings-check
+    namespace: pg-settings-check
+---
+# Every current CNPG cluster is in `database`; keep pod exec limited to it.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pg-settings-check
+  namespace: database
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [""]
+    resources: [pods/exec]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pg-settings-check
+  namespace: database
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
   name: pg-settings-check
 subjects:
   - kind: ServiceAccount
