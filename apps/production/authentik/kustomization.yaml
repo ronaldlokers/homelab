@@ -9,6 +9,7 @@ resources:
   - ../../base/authentik
   - authentik-secret.yaml
   - blueprints.yaml
+  - certificate.yaml
   - ingress.yaml
   - glance-outpost.yaml
 patches:

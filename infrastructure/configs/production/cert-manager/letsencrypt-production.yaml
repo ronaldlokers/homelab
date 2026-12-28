@@ -18,3 +18,4 @@ spec:
           dnsZones:
             - ronaldlokers.nl
             - lokilabs.nl
+            - lokilabs.net
