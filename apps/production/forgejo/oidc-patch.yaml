@@ -18,7 +18,7 @@ spec:
             - |
               set -e
               forgejo migrate
-              id=$(forgejo admin auth list | awk '$2 == "authentik" || $2 == "lokilabs" {print $1}')
+              id=$(forgejo admin auth list | awk '$2 == "lokilabs" {print $1}')
               if [ -n "$id" ]; then set -- update-oauth --id "$id"; tries=1
               else set -- add-oauth; tries=30; fi
               # A new source waits for authentik to publish the application. In

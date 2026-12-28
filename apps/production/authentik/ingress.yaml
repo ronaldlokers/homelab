@@ -4,28 +4,14 @@ metadata:
   name: authentik
   annotations:
     traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd
-# authentik answers on both names while apps move to login.lokilabs.net; see
-# docs/runbooks/authentik-domain-move.md.
 spec:
   ingressClassName: traefik
   tls:
-    - hosts:
-        - authentik.ronaldlokers.nl
     - hosts:
         - login.lokilabs.net
       secretName: login-lokilabs-net-tls
   rules:
     - host: login.lokilabs.net
-      http:
-        paths:
-          - backend:
-              service:
-                name: authentik-server
-                port:
-                  number: 80
-            path: /
-            pathType: Prefix
-    - host: authentik.ronaldlokers.nl
       http:
         paths:
           - backend:

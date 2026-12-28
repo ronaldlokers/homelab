@@ -641,7 +641,7 @@ the login, which reads as authentik being broken.
 
   ```
   curl -s -H "Authorization: Bearer $TOKEN" \
-    https://authentik.ronaldlokers.nl/api/v3/outposts/instances/ | jq '.results[].config'
+    https://login.lokilabs.net/api/v3/outposts/instances/ | jq '.results[].config'
   ```
 - **403 on a form submission that worked a moment ago** — squirrel refuses a
   write whose `Origin` does not match its own host. If a middleware ever
