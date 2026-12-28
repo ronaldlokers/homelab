@@ -103,7 +103,7 @@ endpoints:
   # outage it is reporting.
   - name: authentik
     group: homelab
-    url: "https://authentik.ronaldlokers.nl/-/health/ready/"
+    url: "https://login.lokilabs.net/-/health/ready/"
     interval: 60s
     conditions:
       - "[STATUS] < 400"

@@ -18,13 +18,13 @@ spec:
             - |
               set -e
               forgejo migrate
-              id=$(forgejo admin auth list | awk '$2 == "authentik" {print $1}')
+              id=$(forgejo admin auth list | awk '$2 == "authentik" || $2 == "lokilabs" {print $1}')
               if [ -n "$id" ]; then set -- update-oauth --id "$id"; tries=1
               else set -- add-oauth; tries=30; fi
               # A new source waits for authentik to publish the application. In
               # the end it only warns: authentik being down must not keep
               # Forgejo from starting. Password login still works.
-              until forgejo admin auth "$@" --name authentik --provider openidConnect \
+              until forgejo admin auth "$@" --name lokilabs --provider openidConnect \
                 --key "$OIDC_CLIENT_ID" --secret "$OIDC_CLIENT_SECRET" \
                 --scopes email --scopes profile \
                 --auto-discover-url "$OIDC_DISCOVERY_URL"; do
@@ -40,7 +40,7 @@ spec:
             - name: GITEA__security__INSTALL_LOCK
               value: "true"
             - name: OIDC_DISCOVERY_URL
-              value: https://authentik.ronaldlokers.nl/application/o/forgejo/.well-known/openid-configuration
+              value: https://login.lokilabs.net/application/o/forgejo/.well-known/openid-configuration
           envFrom:
             - secretRef:
                 name: forgejo-secrets
