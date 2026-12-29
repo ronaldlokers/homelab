@@ -29,10 +29,6 @@ resource "cloudflare_dns_record" "truenas" {
 }
 
 import {
-  to = cloudflare_dns_record.wildcard
-  id = "${var.zone_id}/487060c232d131b2b8f062d105f40f34"
-}
-import {
   to = cloudflare_dns_record.wildcard_staging_lokilabs_net
   id = "${var.lokilabs_net_zone_id}/b29dc7ac7469b92828e510def1a2c716"
 }
