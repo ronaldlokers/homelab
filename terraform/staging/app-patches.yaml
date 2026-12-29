@@ -63,7 +63,7 @@
                           - name: server
                             env:
                               - name: AUTHENTIK_WEB__BASE_URL
-                                value: https://authentik.staging.ronaldlokers.nl
+                                value: https://authentik.staging.lokilabs.net
 - target:
     kind: Deployment
     name: linkding|tandoor|squirrel|gatus

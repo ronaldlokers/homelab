@@ -14,14 +14,14 @@ if ! openssl x509 -in "$tls/server.crt" -noout -checkend 604800 >/dev/null 2>&1;
     -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' \
     -addext 'keyUsage=critical,keyCertSign' \
     -addext 'subjectKeyIdentifier=hash' \
-    -addext 'nameConstraints=critical,permitted;DNS:.staging.ronaldlokers.nl' \
+    -addext 'nameConstraints=critical,permitted;DNS:.staging.lokilabs.net' \
     -keyout "$tmp/ca.key" -out "$tmp/ca.crt"
   openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
-    -subj '/CN=*.staging.ronaldlokers.nl' -keyout "$tmp/server.key" -out "$tmp/server.csr"
+    -subj '/CN=*.staging.lokilabs.net' -keyout "$tmp/server.key" -out "$tmp/server.csr"
   openssl x509 -req -in "$tmp/server.csr" -CA "$tmp/ca.crt" -CAkey "$tmp/ca.key" \
     -days 364 -out "$tmp/server.crt" -extfile /dev/stdin <<'EXT'
 basicConstraints=critical,CA:FALSE
-subjectAltName=DNS:*.staging.ronaldlokers.nl
+subjectAltName=DNS:*.staging.lokilabs.net
 extendedKeyUsage=serverAuth
 subjectKeyIdentifier=hash
 authorityKeyIdentifier=keyid:always

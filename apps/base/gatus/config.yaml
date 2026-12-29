@@ -12,7 +12,7 @@ endpoints:
   # checks are meaningful here.
   - name: linkding
     group: homelab
-    url: "https://linkding.staging.ronaldlokers.nl/health"
+    url: "https://linkding.staging.lokilabs.net/health"
     interval: 60s
     conditions:
       - "[STATUS] == 200"
@@ -22,21 +22,21 @@ endpoints:
   # outage.
   - name: authentik
     group: homelab
-    url: "https://authentik.staging.ronaldlokers.nl/-/health/live/"
+    url: "https://authentik.staging.lokilabs.net/-/health/live/"
     interval: 60s
     conditions:
       - "[STATUS] == 200"
       - "[CERTIFICATE_EXPIRATION] > 240h"
   - name: tandoor
     group: homelab
-    url: "https://tandoor.staging.ronaldlokers.nl/"
+    url: "https://tandoor.staging.lokilabs.net/"
     interval: 60s
     conditions:
       - "[STATUS] == 200"
       - "[CERTIFICATE_EXPIRATION] > 240h"
   - name: searxng
     group: homelab
-    url: "https://searxng.staging.ronaldlokers.nl/healthz"
+    url: "https://searxng.staging.lokilabs.net/healthz"
     interval: 60s
     conditions:
       - "[STATUS] == 200"

@@ -9,10 +9,10 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - glance.staging.ronaldlokers.nl
-        - traefik.staging.ronaldlokers.nl
+        - glance.staging.lokilabs.net
+        - traefik.staging.lokilabs.net
   rules:
-    - host: glance.staging.ronaldlokers.nl
+    - host: glance.staging.lokilabs.net
       http:
         paths:
           - backend:
@@ -22,7 +22,7 @@ spec:
                   number: 80
             path: /outpost.goauthentik.io
             pathType: Prefix
-    - host: traefik.staging.ronaldlokers.nl
+    - host: traefik.staging.lokilabs.net
       http:
         paths:
           - backend:

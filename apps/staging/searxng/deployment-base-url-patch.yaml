@@ -13,4 +13,4 @@ spec:
         - name: searxng
           env:
             - name: SEARXNG_BASE_URL
-              value: https://searxng.staging.ronaldlokers.nl/
+              value: https://searxng.staging.lokilabs.net/

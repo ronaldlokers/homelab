@@ -39,4 +39,4 @@ spec:
               key: api-token
         selector:
           dnsZones:
-            - ronaldlokers.nl
+            - lokilabs.net

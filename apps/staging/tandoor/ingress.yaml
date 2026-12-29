@@ -9,9 +9,9 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - tandoor.staging.ronaldlokers.nl
+        - tandoor.staging.lokilabs.net
   rules:
-    - host: tandoor.staging.ronaldlokers.nl
+    - host: tandoor.staging.lokilabs.net
       http:
         paths:
           - backend:

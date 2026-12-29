@@ -9,9 +9,9 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - glance.staging.ronaldlokers.nl
+        - glance.staging.lokilabs.net
   rules:
-    - host: glance.staging.ronaldlokers.nl
+    - host: glance.staging.lokilabs.net
       http:
         paths:
           - backend:

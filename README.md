@@ -25,13 +25,13 @@ This repository contains the complete infrastructure and application configurati
 
 | Service | Staging | Production |
 |---------|---------|------------|
-| **Commafeed** | [commafeed.staging.ronaldlokers.nl](https://commafeed.staging.ronaldlokers.nl) | [commafeed.lokilabs.net](https://commafeed.lokilabs.net) |
-| **Glance** | [glance.staging.ronaldlokers.nl](https://glance.staging.ronaldlokers.nl) | [glance.lokilabs.net](https://glance.lokilabs.net) |
-| **Immich** | [immich.staging.ronaldlokers.nl](https://immich.staging.ronaldlokers.nl) | [immich.lokilabs.net](https://immich.lokilabs.net) |
-| **Linkding** | [linkding.staging.ronaldlokers.nl](https://linkding.staging.ronaldlokers.nl) | [linkding.lokilabs.net](https://linkding.lokilabs.net) |
-| **Nightscout** | [nightscout.staging.ronaldlokers.nl](https://nightscout.staging.ronaldlokers.nl) | [nightscout.lokilabs.net](https://nightscout.lokilabs.net) |
+| **Commafeed** | [commafeed.staging.lokilabs.net](https://commafeed.staging.lokilabs.net) | [commafeed.lokilabs.net](https://commafeed.lokilabs.net) |
+| **Glance** | [glance.staging.lokilabs.net](https://glance.staging.lokilabs.net) | [glance.lokilabs.net](https://glance.lokilabs.net) |
+| **Immich** | [immich.staging.lokilabs.net](https://immich.staging.lokilabs.net) | [immich.lokilabs.net](https://immich.lokilabs.net) |
+| **Linkding** | [linkding.staging.lokilabs.net](https://linkding.staging.lokilabs.net) | [linkding.lokilabs.net](https://linkding.lokilabs.net) |
+| **Nightscout** | [nightscout.staging.lokilabs.net](https://nightscout.staging.lokilabs.net) | [nightscout.lokilabs.net](https://nightscout.lokilabs.net) |
 | **Speedtest Tracker** | N/A | [speedtest.lokilabs.net](https://speedtest.lokilabs.net) |
-| **Grafana** | [grafana.staging.ronaldlokers.nl](https://grafana.staging.ronaldlokers.nl) | [grafana.lokilabs.net](https://grafana.lokilabs.net) |
+| **Grafana** | [grafana.staging.lokilabs.net](https://grafana.staging.lokilabs.net) | [grafana.lokilabs.net](https://grafana.lokilabs.net) |
 | **Longhorn** | N/A | [longhorn.lokilabs.net](https://longhorn.lokilabs.net) |
 
 ## Hardware

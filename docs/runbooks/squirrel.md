@@ -693,7 +693,7 @@ one code path.
 
 ### The staging pile
 
-`squirrel.staging.ronaldlokers.nl/pile` runs the same binary with **no
+`squirrel.staging.lokilabs.net/pile` runs the same binary with **no
 transports**: no Campfire webhook, no bot key, no presence route — only the
 screen, over a database somebody seeded on purpose. It exists so a change to
 the screen can be looked at somewhere that is not the place every thought you

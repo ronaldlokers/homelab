@@ -24,7 +24,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: squirrel.staging.ronaldlokers.nl
+    - host: squirrel.staging.lokilabs.net
       http:
         paths:
           - path: /
@@ -36,4 +36,4 @@ spec:
                   number: 8080
   tls:
     - hosts:
-        - squirrel.staging.ronaldlokers.nl
+        - squirrel.staging.lokilabs.net

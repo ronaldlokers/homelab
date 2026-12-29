@@ -9,9 +9,9 @@ resource "cloudflare_dns_record" "wildcard" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "wildcard_staging" {
-  zone_id = var.zone_id
-  name    = "*.staging.ronaldlokers.nl"
+resource "cloudflare_dns_record" "wildcard_staging_lokilabs_net" {
+  zone_id = var.lokilabs_net_zone_id
+  name    = "*.staging.lokilabs.net"
   type    = "A"
   content = "10.0.40.52"
   ttl     = 1
@@ -33,8 +33,8 @@ import {
   id = "${var.zone_id}/487060c232d131b2b8f062d105f40f34"
 }
 import {
-  to = cloudflare_dns_record.wildcard_staging
-  id = "${var.zone_id}/04cd0c06d2d8424d9823f095ac96e1eb"
+  to = cloudflare_dns_record.wildcard_staging_lokilabs_net
+  id = "${var.lokilabs_net_zone_id}/b29dc7ac7469b92828e510def1a2c716"
 }
 import {
   to = cloudflare_dns_record.truenas
