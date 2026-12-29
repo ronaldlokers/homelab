@@ -42,9 +42,9 @@ spec:
               value: "true"
             - name: GITEA__server__START_SSH_SERVER
               value: "false"
-            # No runner yet. Without this, workflows queue forever.
+            # Jobs run on the VM in docs/runbooks/forgejo-runner.md.
             - name: GITEA__actions__ENABLED
-              value: "false"
+              value: "true"
           envFrom:
             - secretRef:
                 name: forgejo-secrets
