@@ -8,6 +8,7 @@ resources:
   # Splicing an independently-encrypted document into it invalidates that
   # shared MAC for the whole file. Own file, own MAC, no interaction.
   - pg-role-confetti-secret.yaml
+  - pg-role-harbour-secret.yaml
   - ../../base/cloudnative-pg
   - namespace.yaml
   - b2-credentials-secret.yaml
@@ -22,6 +23,7 @@ resources:
   - commafeed-database.yaml
   - confetti-database.yaml
   - gatus-database.yaml
+  - harbour-database.yaml
   - linkding-database.yaml
   - speedtest-database.yaml
   - squirrel-database.yaml
@@ -58,6 +60,19 @@ patches:
           reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "confetti"
           reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
           reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "confetti"
+  - target:
+      kind: Secret
+      name: pg-role-harbour
+    patch: |-
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: pg-role-harbour
+        annotations:
+          reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
+          reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "harbour"
+          reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
+          reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "harbour"
   - target:
       kind: Secret
       name: pg-role-gatus

@@ -1,0 +1,24 @@
+# Sign in through Authentik only. Who may is decided there: the `harbour` group.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harbour
+spec:
+  template:
+    spec:
+      containers:
+        - name: harbour
+          env:
+            - name: HARBOUR_PASSWORD_LOGIN
+              value: "false"
+            - name: HARBOUR_OIDC_ISSUER
+              value: https://login.lokilabs.net/application/o/harbour-production/
+            - name: HARBOUR_OIDC_CLIENT_ID
+              value: 568f9a23986d7939bbd9932e5c50981803d67dd5
+            - name: HARBOUR_OIDC_NAME
+              value: lokilabs
+            - name: HARBOUR_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: harbour-secrets
+                  key: HARBOUR_OIDC_CLIENT_SECRET

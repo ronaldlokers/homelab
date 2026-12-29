@@ -90,6 +90,11 @@ spec:
         login: true
         passwordSecret:
           name: pg-role-confetti
+      - name: harbour
+        ensure: present
+        login: true
+        passwordSecret:
+          name: pg-role-harbour
 
   priorityClassName: homelab-database
   postgresUID: 999

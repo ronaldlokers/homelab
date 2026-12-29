@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: harbour
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - harbour.lokilabs.net
+  rules:
+    - host: harbour.lokilabs.net
+      http:
+        paths:
+          - backend:
+              service:
+                name: harbour
+                port:
+                  number: 3000
+            path: /
+            pathType: Prefix

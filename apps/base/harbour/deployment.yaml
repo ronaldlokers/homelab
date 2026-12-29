@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harbour
+spec:
+  # One only, and never two at once: live updates are held in the process.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: harbour
+  template:
+    metadata:
+      labels:
+        app: harbour
+    spec:
+      # The image runs as the `node` user, uid/gid 1000.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: harbour
+          image: git.lokilabs.net/ronaldlokers/harbour
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: HARBOUR_URL
+              value: https://harbour.lokilabs.net
+            - name: HARBOUR_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: harbour-secrets
+                  key: HARBOUR_AUTH_SECRET
+            # From pg-role-harbour, so the role name and its password can
+            # never drift apart (#219).
+            - name: PG_ROLE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pg-role-harbour
+                  key: username
+            - name: PG_ROLE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-role-harbour
+                  key: password
+          command:
+            - sh
+            - -c
+            - |
+              export HARBOUR_DATABASE_URL="postgres://${PG_ROLE_USERNAME}:${PG_ROLE_PASSWORD}@postgres-cluster-rw.database.svc.cluster.local:5432/harbour"
+              exec node .output/server/index.mjs
+          securityContext:
+            allowPrivilegeEscalation: false
+          # Migrations run at boot; liveness waits for this.
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 192Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

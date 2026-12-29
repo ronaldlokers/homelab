@@ -169,6 +169,15 @@ endpoints:
       - "[CERTIFICATE_EXPIRATION] > 336h"
     alerts:
       - type: custom
+  - name: harbour
+    group: homelab
+    url: "https://harbour.lokilabs.net/api/health"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+    alerts:
+      - type: custom
   - name: linkding
     group: homelab
     url: "https://linkding.lokilabs.net"
