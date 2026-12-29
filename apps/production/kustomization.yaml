@@ -29,7 +29,6 @@ resources:
   - immich
   - linkding
   - nightscout
-  - ntfy
   - pgadmin
   - searxng
   - speedtest

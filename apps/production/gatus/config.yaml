@@ -5,7 +5,7 @@ metrics: true
 # role, which owns every database (#219).
 #
 # Both ${POSTGRES_USER} and ${POSTGRES_PASSWORD} are substituted by Gatus from
-# the environment, the same mechanism ${NTFY_TOKEN} already uses below. The role
+# the environment, the same mechanism ${CAMPFIRE_URL} uses below. The role
 # name is injected rather than written literally here so it cannot drift from
 # the password it is paired with.
 storage:
@@ -18,7 +18,7 @@ ui:
 
 # Alerts post into the Campfire #Gatus room as Argus, via the INTERNAL
 # service — the external MetalLB VIP is not reliably reachable pod->VIP from
-# inside the cluster (the same reason the ntfy address it replaced was internal).
+# inside the cluster.
 #
 # The `custom` provider rather than a dedicated one: Campfire has no Gatus
 # integration, its bot endpoint takes the request body as the message, and
@@ -27,7 +27,7 @@ ui:
 # body templating and go through campfire-alert-bridge to be formatted.
 #
 # ${CAMPFIRE_URL} carries the room and bot key and is injected from the SOPS
-# gatus-alerting secret, the same mechanism ${NTFY_TOKEN} used. It must not be
+# gatus-alerting secret. It must not be
 # written literally here: config.yaml is a ConfigMap, and validate.sh fails on
 # credentials outside a Secret (#321).
 #
@@ -202,15 +202,6 @@ endpoints:
   - name: nightscout
     group: homelab
     url: "https://nightscout.ronaldlokers.nl"
-    interval: 60s
-    conditions:
-      - "[STATUS] < 400"
-      - "[CERTIFICATE_EXPIRATION] > 336h"
-    alerts:
-      - type: custom
-  - name: ntfy
-    group: homelab
-    url: "https://ntfy.ronaldlokers.nl"
     interval: 60s
     conditions:
       - "[STATUS] < 400"

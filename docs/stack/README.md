@@ -17,7 +17,6 @@ This document inventories the components declared for the homelab clusters. Link
   - [Immich](./applications/immich.md)
   - [Linkding](./applications/linkding.md)
   - [Nightscout](./applications/nightscout.md)
-  - [ntfy](./applications/ntfy.md)
   - [pgAdmin](./applications/pgadmin.md)
   - [SearXNG](./applications/searxng.md)
   - [Speedtest](./applications/speedtest.md)
@@ -56,7 +55,6 @@ Staging has two runtimes: the hosted Proxmox k3d cluster and an on-demand KVM/K3
 | Immich | ❌ | ✅ | Photo and video management; its staging overlay is intentionally excluded |
 | Linkding | ✅ | ✅ | Bookmark manager |
 | Nightscout | ✅ | ✅ | CGM remote monitoring |
-| ntfy | ❌ | ✅ | Notifications |
 | pgAdmin | ✅ | ✅ | PostgreSQL administration |
 | SearXNG | ✅ | ✅ | Metasearch |
 | Speedtest | ❌ | ✅ | Network speed tests |

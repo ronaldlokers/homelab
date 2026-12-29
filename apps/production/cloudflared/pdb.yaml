@@ -4,9 +4,9 @@ metadata:
   name: cloudflared
   namespace: cloudflared
 spec:
-  # cloudflared is the only path for the two services published to the
-  # internet (ntfy and confetti). Both replicas being evicted together — by a
-  # node drain, an upgrade, or the scheduler rebalancing — takes those offline
+  # cloudflared is the only path for the one service published to the
+  # internet (confetti). Both replicas being evicted together — by a
+  # node drain, an upgrade, or the scheduler rebalancing — takes it offline
   # with no warning, because nothing else can serve them.
   #
   # minAvailable: 1 makes a drain evict them one at a time instead.

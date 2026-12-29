@@ -239,10 +239,9 @@ All resources follow **base/overlay pattern**:
 3. **Immich** - Photo/video management (external NFS library mount)
 4. **Linkding** - Bookmark manager
 5. **Nightscout** - CGM remote monitoring (uses FerretDB for MongoDB compatibility)
-6. **ntfy** - Notification service, web push + iOS support (production only)
-7. **pgAdmin** - PostgreSQL administration
-8. **SearXNG** - Metasearch engine, LAN-only, replaces the Kagi subscription
-9. **Speedtest Tracker** - Internet speed history with Grafana integration (production only)
+6. **pgAdmin** - PostgreSQL administration
+7. **SearXNG** - Metasearch engine, LAN-only, replaces the Kagi subscription
+8. **Speedtest Tracker** - Internet speed history with Grafana integration (production only)
 
 ### PostgreSQL Architecture
 

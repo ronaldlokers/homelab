@@ -124,10 +124,6 @@ spec:
     # Push to an installed PWA and stays silent about a room that is currently
     # open. See docs/stack/applications/campfire.md.
     #
-    # ntfy itself stays deployed — Flux publishes its own events there
-    # (infrastructure/configs/base/flux-alerts), so a Campfire outage still
-    # leaves one working notification path.
-    #
     # No auth here: the credential is the bot key, and it lives in the bridge's
     # own Secret rather than being handed to Alertmanager.
     - name: 'campfire'

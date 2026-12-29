@@ -28,16 +28,6 @@ resource "cloudflare_dns_record" "truenas" {
   proxied = false
 }
 
-# The only public record.
-resource "cloudflare_dns_record" "ntfy" {
-  zone_id = var.zone_id
-  name    = "ntfy.ronaldlokers.nl"
-  type    = "CNAME"
-  content = "${cloudflare_zero_trust_tunnel_cloudflared.homelab_prod.id}.cfargotunnel.com"
-  ttl     = 1
-  proxied = true
-}
-
 import {
   to = cloudflare_dns_record.wildcard
   id = "${var.zone_id}/487060c232d131b2b8f062d105f40f34"
@@ -49,8 +39,4 @@ import {
 import {
   to = cloudflare_dns_record.truenas
   id = "${var.zone_id}/54d75de26af81bd349ab5e9a51f63209"
-}
-import {
-  to = cloudflare_dns_record.ntfy
-  id = "${var.zone_id}/d737cc0ecf2e1c85a21c921b891151d0"
 }
