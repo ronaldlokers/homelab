@@ -9,8 +9,19 @@ spec:
   tls:
     - hosts:
         - gatus.ronaldlokers.nl
+        - gatus.lokilabs.net
   rules:
     - host: gatus.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: gatus
+                port:
+                  number: 8080
+            path: /
+            pathType: Prefix
+    - host: gatus.lokilabs.net
       http:
         paths:
           - backend:

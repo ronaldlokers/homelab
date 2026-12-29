@@ -17,7 +17,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`traefik.ronaldlokers.nl`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))
+    - match: (Host(`traefik.ronaldlokers.nl`) || Host(`traefik.lokilabs.net`)) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))
       kind: Rule
       middlewares:
         - name: lan-or-tailnet

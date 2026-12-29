@@ -10,8 +10,19 @@ spec:
     - secretName: wildcard-ronaldlokers-nl-tls
       hosts:
         - tandoor.ronaldlokers.nl
+        - tandoor.lokilabs.net
   rules:
     - host: tandoor.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: tandoor
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
+    - host: tandoor.lokilabs.net
       http:
         paths:
           - backend:

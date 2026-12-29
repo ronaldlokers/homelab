@@ -26,7 +26,7 @@ spec:
               containerPort: 3000
           env:
             - name: CONFETTI_URL
-              value: https://confetti.ronaldlokers.nl
+              value: https://confetti.lokilabs.net
             - name: CONFETTI_AUTH_SECRET
               valueFrom:
                 secretKeyRef:

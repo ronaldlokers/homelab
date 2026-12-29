@@ -30,12 +30,12 @@ patches:
         path: /spec/template/spec/containers/0/env/-
         value:
           name: GITEA__server__ROOT_URL
-          value: https://git.lokilabs.nl/
+          value: https://git.lokilabs.net/
       - op: add
         path: /spec/template/spec/containers/0/env/-
         value:
           name: GITEA__server__DOMAIN
-          value: git.lokilabs.nl
+          value: git.lokilabs.net
   # Production has two default StorageClasses, so state it.
   - target:
       kind: PersistentVolumeClaim

@@ -76,6 +76,17 @@ spec:
                 name: squirrel
                 port:
                   number: 8080
+    - host: squirrel.lokilabs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: squirrel
+                port:
+                  number: 8080
   tls:
     - hosts:
         - squirrel.ronaldlokers.nl
+        - squirrel.lokilabs.net

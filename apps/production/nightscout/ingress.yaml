@@ -9,8 +9,19 @@ spec:
   tls:
     - hosts:
         - nightscout.ronaldlokers.nl
+        - nightscout.lokilabs.net
   rules:
     - host: nightscout.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: nightscout
+                port:
+                  number: 1337
+            path: /
+            pathType: Prefix
+    - host: nightscout.lokilabs.net
       http:
         paths:
           - backend:
