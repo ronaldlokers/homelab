@@ -5,16 +5,21 @@ Tunnel ingress, DNS records and `always_use_https` for `ronaldlokers.nl` (#308).
 ## Running it
 
 ```
-export CLOUDFLARE_API_TOKEN=…     # DNS edit, zone settings edit, tunnel edit
-export AWS_ACCESS_KEY_ID=…        # B2 key id, restricted to the state bucket
-export AWS_SECRET_ACCESS_KEY=…
-
+mise trust          # once
+pass-cli login      # if there is no session
 cd terraform
 terraform plan
 terraform apply
 ```
 
-Both credentials live in Proton Pass, not this repo.
+`mise.toml` here loads the credentials from the `Dotfiles` vault in Proton Pass, each
+in the password field of a login item:
+
+| Item | What it is |
+|---|---|
+| `homelab terraform cloudflare token` | DNS edit, zone settings edit, tunnel edit. The same token the cluster uses for certificates |
+| `homelab terraform b2 key id` | B2 key restricted to the state bucket |
+| `homelab terraform b2 application key` | its secret |
 
 ## State
 

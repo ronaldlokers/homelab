@@ -18,7 +18,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab_prod" {
       # hand and is not managed here.
       {
         hostname = "confetti.ronaldlokers.nl"
-        service  = "http://confetti.confetti.svc.cluster.local:3000"
+        service  = "http://confetti.confetti.svc:3000"
       },
       # Everything else is refused at the edge.
       {

@@ -1,0 +1,7 @@
+# Credentials for this directory, read from Proton Pass on entering it.
+# Needs a `pass-cli login` session; run `mise trust` once.
+[env]
+CLOUDFLARE_API_TOKEN = { redact = true, value = '''{{ exec(command='pass-cli item view "pass://Dotfiles/homelab terraform cloudflare token/password" 2>/dev/null || true') }}''' }
+# The B2 key for the state bucket: the S3 backend only reads the AWS names.
+AWS_ACCESS_KEY_ID = { redact = true, value = '''{{ exec(command='pass-cli item view "pass://Dotfiles/homelab terraform b2 key id/password" 2>/dev/null || true') }}''' }
+AWS_SECRET_ACCESS_KEY = { redact = true, value = '''{{ exec(command='pass-cli item view "pass://Dotfiles/homelab terraform b2 application key/password" 2>/dev/null || true') }}''' }
