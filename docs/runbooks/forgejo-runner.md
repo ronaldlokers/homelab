@@ -7,8 +7,8 @@ Jobs for git.lokilabs.net run on the VM `forgejo-runner` on `hightower`
 
 - Every job gets the VM's Docker socket, which is full control of the VM. Only
   run code you trust.
-- The Proxmox firewall allows the internet and `10.0.40.100:443`, and drops the
-  rest of the home network. That address serves `git.lokilabs.net` **and** the
+- The Proxmox firewall allows the internet, DNS on the router (`10.0.40.1`) and
+  `10.0.40.100:443`, and drops the rest of the home network. That address serves `git.lokilabs.net` **and** the
   other production apps, so a job can reach their sign-in pages.
 - If the home network gets global IPv6 addresses, add an `OUT DROP` rule for
   that prefix to `/etc/pve/firewall/<vmid>.fw`.

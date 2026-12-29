@@ -21,7 +21,8 @@ policy_in: ACCEPT
 policy_out: ACCEPT'
 
 # git.lokilabs.net is 10.0.40.100, which also serves the other production apps:
-# a job can reach those, and nothing else on the home network.
+# a job can reach those. The router (10.0.40.1) is the DNS server DHCP hands out.
+# Nothing else on the home network is reachable.
 VM_FW='[OPTIONS]
 enable: 1
 dhcp: 1
@@ -31,6 +32,8 @@ policy_out: ACCEPT
 
 [RULES]
 IN SSH(ACCEPT) -source 10.0.0.0/8
+OUT ACCEPT -dest 10.0.40.1/32 -p udp -dport 53
+OUT ACCEPT -dest 10.0.40.1/32 -p tcp -dport 53
 OUT ACCEPT -dest 10.0.40.100/32 -p tcp -dport 443
 OUT DROP -dest 10.0.0.0/8
 OUT DROP -dest 172.16.0.0/12
@@ -85,7 +88,7 @@ qm set "$VMID" --scsi0 "vmdata:0,import-from=$IMAGE_DIR/$IMAGE_NAME,discard=on"
 qm disk resize "$VMID" scsi0 60G
 qm set "$VMID" --ide2 vmdata:cloudinit --boot order=scsi0 \
   --ciuser runner-admin --sshkeys "$keyfile" \
-  --ipconfig0 ip=dhcp --nameserver "1.1.1.1 9.9.9.9"
+  --ipconfig0 ip=dhcp
 
 qm start "$VMID"
 mac=$(qm config "$VMID" | sed -n 's/^net0: virtio=\([^,]*\),.*/\1/p')
