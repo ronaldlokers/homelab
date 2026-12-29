@@ -10,9 +10,11 @@ IMAGE_URL=https://cloud-images.ubuntu.com/noble/current
 IMAGE_NAME=noble-server-cloudimg-amd64.img
 IMAGE_DIR=${IMAGE_DIR:-/var/lib/vz/template/iso}
 FIREWALL_DIR=${FIREWALL_DIR:-/etc/pve/firewall}
+HOST_FW=${HOST_FW:-/etc/pve/local/host.fw}
 
 # The datacenter firewall has to be on for the VM's rules to apply. It accepts
-# everything, so the host and the other VMs keep behaving as before.
+# everything, so what reaches the host and the other VMs stays the same (Proxmox
+# does start dropping invalid conntrack packets).
 CLUSTER_FW='[OPTIONS]
 enable: 1
 policy_in: ACCEPT
@@ -33,6 +35,9 @@ OUT ACCEPT -dest 10.0.40.100/32 -p tcp -dport 443
 OUT DROP -dest 10.0.0.0/8
 OUT DROP -dest 172.16.0.0/12
 OUT DROP -dest 192.168.0.0/16
+OUT DROP -dest 100.64.0.0/10
+OUT DROP -dest 169.254.0.0/16
+OUT DROP -dest 224.0.0.0/4
 OUT DROP -dest fc00::/7
 OUT DROP -dest fe80::/10'
 
@@ -50,11 +55,12 @@ if [[ -e $cluster_fw && $(<"$cluster_fw") != "$CLUSTER_FW" ]]; then
   cat "$cluster_fw" >&2
   die "$cluster_fw already has other settings, merge them by hand"
 fi
-# Rules written earlier for other VMs would start applying once the datacenter
-# firewall is switched on.
+# Rules written earlier for the host or other VMs would start applying once the
+# datacenter firewall is switched on.
+[[ -e $cluster_fw || ! -s $HOST_FW ]] || die "$HOST_FW would become active, check it first"
 for fw in "$FIREWALL_DIR"/[0-9]*.fw; do
   [[ -e $fw && $fw != "$FIREWALL_DIR/$VMID.fw" ]] || continue
-  ! grep -qx 'enable: 1' "$fw" || die "$fw would become active, check it first"
+  ! grep -qE '^enable:[[:space:]]*1' "$fw" || die "$fw would become active, check it first"
 done
 
 mkdir -p "$IMAGE_DIR"
@@ -66,6 +72,11 @@ keyfile=$(mktemp)
 trap 'rm -f "$keyfile"' EXIT
 printf '%s\n' "$SSH_KEY" >"$keyfile"
 
+# Written first, so a failure below never leaves an unrestricted VM.
+mkdir -p "$FIREWALL_DIR"
+printf '%s\n' "$CLUSTER_FW" >"$cluster_fw"
+printf '%s\n' "$VM_FW" >"$FIREWALL_DIR/$VMID.fw"
+
 qm create "$VMID" --name forgejo-runner --ostype l26 \
   --cores 4 --cpu host --memory 6144 --balloon 0 \
   --net0 virtio,bridge=vmbr0,firewall=1 \
@@ -76,14 +87,12 @@ qm set "$VMID" --ide2 vmdata:cloudinit --boot order=scsi0 \
   --ciuser runner-admin --sshkeys "$keyfile" \
   --ipconfig0 ip=dhcp --nameserver "1.1.1.1 9.9.9.9"
 
-mkdir -p "$FIREWALL_DIR"
-printf '%s\n' "$CLUSTER_FW" >"$cluster_fw"
-printf '%s\n' "$VM_FW" >"$FIREWALL_DIR/$VMID.fw"
-
 qm start "$VMID"
+mac=$(qm config "$VMID" | sed -n 's/^net0: virtio=\([^,]*\),.*/\1/p')
 cat <<DONE
 VM $VMID is starting. To find its address, watch it boot and look for the
 "ci-info" network table (leave with Ctrl-O):
   qm terminal $VMID
+If the table has already passed, find MAC $mac in your router's DHCP leases.
 Then: ssh runner-admin@<address>
 DONE

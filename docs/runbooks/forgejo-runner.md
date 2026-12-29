@@ -37,7 +37,11 @@ stops if there are other firewall settings it would change or activate.
    ssh -t runner-admin@<address> sudo bash install.sh
    ```
 
-3. Paste the UUID and token when asked. The runner should show as idle.
+3. Paste the UUID and token when asked. The runner should show as idle. If you
+   mistyped them, remove `/home/runner/runner-config.yml` in the VM and run the
+   script again.
+4. Repositories made while Actions was off do not have it yet: in the
+   repository, **Settings**, **Units**, turn on **Actions**.
 
 ## Update
 

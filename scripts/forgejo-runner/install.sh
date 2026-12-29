@@ -13,8 +13,10 @@ CONFIG=/home/runner/runner-config.yml
 [[ $EUID -eq 0 ]] || { echo "Run with sudo" >&2; exit 1; }
 
 export DEBIAN_FRONTEND=noninteractive
+# The first boot upgrades packages and holds the apt lock while it does.
+cloud-init status --wait || true
 apt-get update
-apt-get install -y docker.io docker-buildx gnupg qemu-guest-agent unattended-upgrades
+apt-get install -y docker.io docker-buildx qemu-user-static binfmt-support gnupg qemu-guest-agent unattended-upgrades
 systemctl start qemu-guest-agent
 
 id runner >/dev/null 2>&1 || useradd --create-home runner
