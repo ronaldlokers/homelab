@@ -17,4 +17,4 @@ spec:
     name: letsencrypt-production
     kind: ClusterIssuer
   dnsNames:
-    - "*.staging.ronaldlokers.nl"
+    - "*.staging.lokilabs.net"

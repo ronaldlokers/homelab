@@ -29,7 +29,7 @@
 - Base configuration shared, versions in overlay patches
 
 **Access**:
-- **Staging**: https://immich.staging.ronaldlokers.nl
+- **Staging**: https://immich.staging.lokilabs.net
 - **Production**: https://immich.lokilabs.net
 
 **Database**:

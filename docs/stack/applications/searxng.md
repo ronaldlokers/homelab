@@ -38,7 +38,7 @@ plugin, both configured in `settings.yml`.
   `subPath` mount would otherwise never pick up
 
 **Access**:
-- **Staging**: https://searxng.staging.ronaldlokers.nl
+- **Staging**: https://searxng.staging.lokilabs.net
 - **Production**: https://searxng.lokilabs.net
 
 Both hostnames resolve to private addresses, so the instance is reachable from

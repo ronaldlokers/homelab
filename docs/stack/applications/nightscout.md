@@ -36,7 +36,7 @@
 - The extension provides native MongoDB compatibility at the database level
 
 **Access**:
-- **Staging**: https://nightscout.staging.ronaldlokers.nl
+- **Staging**: https://nightscout.staging.lokilabs.net
 - **Production**: https://nightscout.lokilabs.net
 
 **Authentication**:

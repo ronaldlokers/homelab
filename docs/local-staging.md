@@ -32,9 +32,9 @@ sudo systemctl enable --now homelab-staging.path
 ```
 
 The path unit watches the VM's libvirt PID file. While the VM runs, a
-temporary interface routes only staging.ronaldlokers.nl and its subdomains
+temporary interface routes only staging.lokilabs.net and its subdomains
 to a local DNS server. HTTPS on 127.0.0.1:443 forwards to port 18443.
-Check with `resolvectl query authentik.staging.ronaldlokers.nl`. Browsers
+Check with `resolvectl query authentik.staging.lokilabs.net`. Browsers
 using their own DNS or cached answers may still reach hosted staging.
 Use the dedicated browser below to keep login cookies separate.
 When the VM stops the normal DNS answer returns. To uninstall, run
@@ -87,14 +87,14 @@ After setting the bootstrap password, sign in as `akadmin` and create or update
 the local user. Local identities have different IDs from hosted staging.
 Add the user to `squirrel-users` when testing Squirrel. Linkding offers
 **Login with OIDC**. Tandoor requires its own first admin at
-`https://tandoor.staging.ronaldlokers.nl/setup/` before OIDC.
+`https://tandoor.staging.lokilabs.net/setup/` before OIDC.
 
 The local CA signing key is discarded after issuance. The guest serves a
 wildcard certificate for one year, replaced on startup in its last week.
 Restart the dedicated browser after rotation. To check TLS from a terminal run
 
 ```sh
-curl --cacert terraform/staging/.local/tls/ca.crt https://authentik.staging.ronaldlokers.nl/-/health/live/
+curl --cacert terraform/staging/.local/tls/ca.crt https://authentik.staging.lokilabs.net/-/health/live/
 ```
 
 ## Data and upgrades

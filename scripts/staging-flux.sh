@@ -29,10 +29,10 @@ kubectl apply -f "$controller/crd.yaml" -f "$controller/system-upgrade-controlle
 ../../scripts/staging-tls.sh
 # Resolve staging hostnames inside this VM only.
 kubectl -n kube-system create configmap coredns-custom \
-  --from-literal="staging.override=template IN A staging.ronaldlokers.nl {
+  --from-literal="staging.override=template IN A staging.lokilabs.net {
     answer \"{{ .Name }} 30 IN A $ip\"
   }
-  template IN AAAA staging.ronaldlokers.nl {
+  template IN AAAA staging.lokilabs.net {
     rcode NOERROR
   }" --dry-run=client -o yaml | kubectl apply -f -
 # Keep the hosted root sync out of this cluster. Pin a reviewed commit until next up.

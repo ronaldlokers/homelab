@@ -35,7 +35,7 @@ Dashboards and visualization.
 - Loki data source for log querying (see [Loki + Alloy](./loki-alloy.md))
 
 **Access**:
-- **Staging**: https://grafana.staging.ronaldlokers.nl
+- **Staging**: https://grafana.staging.lokilabs.net
 - **Production**: https://grafana.lokilabs.net
 
 **Authentication**:

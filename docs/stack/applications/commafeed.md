@@ -20,5 +20,5 @@
 - High availability through PostgreSQL replication (3 instances)
 
 **Access**:
-- **Staging**: https://commafeed.staging.ronaldlokers.nl
+- **Staging**: https://commafeed.staging.lokilabs.net
 - **Production**: https://commafeed.lokilabs.net

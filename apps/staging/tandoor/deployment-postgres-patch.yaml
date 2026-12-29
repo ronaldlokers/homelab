@@ -21,7 +21,7 @@ spec:
             - name: GUNICORN_WORKERS
               value: "1"
             - name: ALLOWED_HOSTS
-              value: "tandoor.staging.ronaldlokers.nl,localhost"
+              value: "tandoor.staging.lokilabs.net,localhost"
             # OIDC via authentik (#270). SOCIAL_PROVIDERS names the allauth
             # module: without it the provider config is silently ignored and
             # no login button appears.

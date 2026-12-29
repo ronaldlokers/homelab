@@ -5,7 +5,7 @@
 # is DNATed to a Traefik pod, and NetworkPolicy egress is evaluated against
 # that post-DNAT destination.
 #
-# Staging is k3d. `authentik.staging.ronaldlokers.nl` resolves to 10.0.40.52 —
+# Staging is k3d. `authentik.staging.lokilabs.net` resolves to 10.0.40.52 —
 # the Docker *host*, which publishes a port into the k3d network. There is no
 # DNAT to a Traefik pod, so the base rule never matches and the destination is
 # an address outside the cluster on the ordinary 443. The namespace's

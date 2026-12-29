@@ -22,7 +22,7 @@
 - High availability through PostgreSQL replication (3 instances)
 
 **Access**:
-- **Staging**: https://linkding.staging.ronaldlokers.nl
+- **Staging**: https://linkding.staging.lokilabs.net
 - **Production**: https://linkding.lokilabs.net
 
 **Authentication**:

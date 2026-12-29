@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: "traefik"
   rules:
-    - host: commafeed.staging.ronaldlokers.nl
+    - host: commafeed.staging.lokilabs.net
       http:
         paths:
           - path: /
@@ -20,5 +20,5 @@ spec:
                   number: 8082
   tls:
     - hosts:
-        - commafeed.staging.ronaldlokers.nl
+        - commafeed.staging.lokilabs.net
       secretName: commafeed-tls-staging

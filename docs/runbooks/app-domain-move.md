@@ -41,3 +41,12 @@ After merging:
 - [ ] Delete the `confetti.ronaldlokers.nl` record, which was made by hand.
 
 `*.ronaldlokers.nl` itself stays, for Campfire and staging. TrueNAS keeps its name.
+
+## Staging
+
+Moved in one step: `*.staging.ronaldlokers.nl` became `*.staging.lokilabs.net`.
+
+After merging:
+
+- [ ] `cd terraform && terraform apply`: the old staging record is removed and the new one imported.
+- [ ] For local staging, reinstall the unit: `sudo install -m 644 terraform/staging/routing/homelab-staging.{path,service} /etc/systemd/system/ && sudo systemctl daemon-reload`. Its certificates are made anew on the next start.

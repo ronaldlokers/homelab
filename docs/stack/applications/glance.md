@@ -2,7 +2,7 @@
 
 [Glance](https://github.com/glanceapp/glance) is the homelab dashboard for production and staging. Its pages bring together application links, endpoint status, Kubernetes and node metrics, Proxmox, and operational views.
 
-- **Staging**: https://glance.staging.ronaldlokers.nl
+- **Staging**: https://glance.staging.lokilabs.net
 - **Production**: https://glance.lokilabs.net (Authentik sign-in)
 - **Traefik dashboard**: https://traefik.lokilabs.net/dashboard/ (LAN/Tailscale and Authentik required)
 

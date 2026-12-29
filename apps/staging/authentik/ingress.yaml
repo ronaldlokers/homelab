@@ -9,9 +9,9 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - authentik.staging.ronaldlokers.nl
+        - authentik.staging.lokilabs.net
   rules:
-    - host: authentik.staging.ronaldlokers.nl
+    - host: authentik.staging.lokilabs.net
       http:
         paths:
           - backend:

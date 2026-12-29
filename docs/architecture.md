@@ -192,8 +192,8 @@ All services are exposed via DNS records pointing to cluster node IPs.
 #### Staging (k3d cluster - 10.0.40.52)
 
 DNS records point to the Proxmox VM IP:
-- `linkding.staging.ronaldlokers.nl` → 10.0.40.52
-- `grafana.staging.ronaldlokers.nl` → 10.0.40.52
+- `linkding.staging.lokilabs.net` → 10.0.40.52
+- `grafana.staging.lokilabs.net` → 10.0.40.52
 
 The k3d load balancer distributes traffic internally to pods.
 
@@ -473,7 +473,7 @@ See [Loki + Alloy documentation](../stack/monitoring/loki-alloy.md) for details.
 - Custom dashboards stored in `monitoring/dashboards/`
 
 **Access**:
-- Staging: https://grafana.staging.ronaldlokers.nl
+- Staging: https://grafana.staging.lokilabs.net
 - Production: https://grafana.lokilabs.net
 
 Grafana admin credentials are auto-generated and stored in the `kube-prometheus-stack-grafana` secret.

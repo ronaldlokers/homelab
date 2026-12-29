@@ -9,9 +9,9 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - nightscout.staging.ronaldlokers.nl
+        - nightscout.staging.lokilabs.net
   rules:
-    - host: nightscout.staging.ronaldlokers.nl
+    - host: nightscout.staging.lokilabs.net
       http:
         paths:
           - backend:

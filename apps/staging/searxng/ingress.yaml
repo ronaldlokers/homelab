@@ -9,9 +9,9 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - searxng.staging.ronaldlokers.nl
+        - searxng.staging.lokilabs.net
   rules:
-    - host: searxng.staging.ronaldlokers.nl
+    - host: searxng.staging.lokilabs.net
       http:
         paths:
           - backend:

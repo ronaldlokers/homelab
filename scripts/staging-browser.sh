@@ -2,8 +2,8 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/../terraform/staging/.local"
-url=https://authentik.staging.ronaldlokers.nl
-curl --noproxy '*' -fsS --max-time 10 --cacert tls/ca.crt --resolve authentik.staging.ronaldlokers.nl:443:127.0.0.1 \
+url=https://authentik.staging.lokilabs.net
+curl --noproxy '*' -fsS --max-time 10 --cacert tls/ca.crt --resolve authentik.staging.lokilabs.net:443:127.0.0.1 \
   "$url/-/health/live/" >/dev/null
 # Chromium shares NSS between profiles unless its home is isolated too.
 export HOME="$PWD/browser"
@@ -20,4 +20,4 @@ if ! certutil -L -d "sql:$db" -n staging -r 2>/dev/null | cmp -s - <(openssl x50
   certutil -A -d "sql:$db" -n staging -t 'C,,' -i tls/ca.crt
 fi
 exec chromium --user-data-dir="$HOME/profile" --no-first-run --no-default-browser-check \
-  --host-resolver-rules='MAP *.staging.ronaldlokers.nl 127.0.0.1' "$url"
+  --host-resolver-rules='MAP *.staging.lokilabs.net 127.0.0.1' "$url"

@@ -9,9 +9,9 @@ spec:
   tls:
     - secretName: wildcard-staging-ronaldlokers-nl-tls
       hosts:
-        - gatus.staging.ronaldlokers.nl
+        - gatus.staging.lokilabs.net
   rules:
-    - host: gatus.staging.ronaldlokers.nl
+    - host: gatus.staging.lokilabs.net
       http:
         paths:
           - backend:
