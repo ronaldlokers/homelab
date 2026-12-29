@@ -193,7 +193,7 @@ alerts:
 <strong>🚨 LonghornBackupFailed</strong> · <em>warning</em>
 <ul><li>volume: <code>pvc-1e4a5bf1</code></li></ul>
 <pre>failed to acquire lock backupstore/volumes/f1/0d/locks/lock-d074.lck</pre>
-<a href="https://grafana.ronaldlokers.nl/alerting/list">source</a>
+<a href="https://grafana.lokilabs.net/alerting/list">source</a>
 ```
 
 ## Alert bridge

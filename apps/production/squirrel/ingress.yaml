@@ -49,16 +49,6 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: squirrel.ronaldlokers.nl
-      http:
-        paths:
-          - path: /hooks/home
-            pathType: Exact
-            backend:
-              service:
-                name: squirrel
-                port:
-                  number: 8080
     - host: squirrel.lokilabs.net
       http:
         paths:
@@ -71,5 +61,4 @@ spec:
                   number: 8080
   tls:
     - hosts:
-        - squirrel.ronaldlokers.nl
         - squirrel.lokilabs.net

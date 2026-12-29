@@ -8,16 +8,6 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: proxmox.ronaldlokers.nl
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: proxmox
-                port:
-                  name: https
     - host: proxmox.lokilabs.net
       http:
         paths:
@@ -30,5 +20,4 @@ spec:
                   name: https
   tls:
     - hosts:
-        - proxmox.ronaldlokers.nl
         - proxmox.lokilabs.net

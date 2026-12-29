@@ -12,7 +12,6 @@ resources:
   - cloudnative-pg
   - external-services
   - flux-alerts
-  - longhorn-ingress.yaml
   - k3s-etcd-s3-config-secret.yaml
   - metallb
   - tailscale

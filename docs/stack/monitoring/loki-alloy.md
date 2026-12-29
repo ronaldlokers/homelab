@@ -136,7 +136,7 @@ write:
 **Grafana Integration**:
 - Pre-configured as Loki data source in Grafana
 - **Staging**: https://grafana.staging.ronaldlokers.nl
-- **Production**: https://grafana.ronaldlokers.nl
+- **Production**: https://grafana.lokilabs.net
 
 ### Log Labels
 
@@ -259,7 +259,7 @@ Loki includes a **canary** component that continuously writes test logs to verif
 
 **Access**:
 - **Staging**: https://grafana.staging.ronaldlokers.nl → Explore → Select "Loki" data source
-- **Production**: https://grafana.ronaldlokers.nl → Explore → Select "Loki" data source
+- **Production**: https://grafana.lokilabs.net → Explore → Select "Loki" data source
 
 **Example Queries**:
 

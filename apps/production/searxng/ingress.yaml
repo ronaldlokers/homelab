@@ -8,19 +8,8 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - searxng.ronaldlokers.nl
         - searxng.lokilabs.net
   rules:
-    - host: searxng.ronaldlokers.nl
-      http:
-        paths:
-          - backend:
-              service:
-                name: searxng
-                port:
-                  number: 8080
-            path: /
-            pathType: Prefix
     - host: searxng.lokilabs.net
       http:
         paths:

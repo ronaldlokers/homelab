@@ -50,7 +50,7 @@ endpoints:
       - "[CERTIFICATE_EXPIRATION] > 240h"
   - name: proxmox
     group: infrastructure
-    url: "https://proxmox.ronaldlokers.nl"
+    url: "https://proxmox.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] == 200"

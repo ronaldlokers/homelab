@@ -23,7 +23,7 @@
 
 **Access**:
 - **Staging**: https://linkding.staging.ronaldlokers.nl
-- **Production**: https://linkding.ronaldlokers.nl
+- **Production**: https://linkding.lokilabs.net
 
 **Authentication**:
 - Superuser credentials stored in SOPS-encrypted secret

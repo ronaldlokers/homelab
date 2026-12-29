@@ -7,5 +7,5 @@
 - No persistent volumes required
 
 **Access**:
-- **Production**: https://pgadmin.ronaldlokers.nl
+- **Production**: https://pgadmin.lokilabs.net
 - No staging deployment.

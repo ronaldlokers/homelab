@@ -39,7 +39,7 @@ plugin, both configured in `settings.yml`.
 
 **Access**:
 - **Staging**: https://searxng.staging.ronaldlokers.nl
-- **Production**: https://searxng.ronaldlokers.nl
+- **Production**: https://searxng.lokilabs.net
 
 Both hostnames resolve to private addresses, so the instance is reachable from
 the LAN only. That is deliberate and it is also why the rate limiter is off: the

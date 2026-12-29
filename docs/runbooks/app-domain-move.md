@@ -28,26 +28,16 @@ After merging:
 
 ## 3. Check by hand
 
-- [ ] Open and sign in to each app on its lokilabs.net name.
-- [ ] Nightscout: point the glucose uploader and everything that reads from it at
-      the new address, and see fresh readings arrive.
-- [ ] Immich and Home Assistant phone apps: change the server address.
-- [ ] Home Assistant: change its external address in Settings, Network.
-- [ ] Whatever posts to Squirrel's `/hooks/home`: new address.
-- [ ] Squirrel on the phone: reinstall it from the new name and allow
-      notifications again.
-- [ ] Git remotes: `git.lokilabs.net`.
-- [ ] Confetti: reconnect Claude and other API clients.
-- [ ] Anything with its own passkeys (Forgejo, for one): add one on the new name.
+Done.
 
 ## 4. Remove the old names
 
-- Old hosts in ingresses and the Traefik dashboard route, old return addresses.
-- authentik: mark the `glance-production` and `traefik-production` providers and
-  applications `state: absent`.
-- Gatus checks, and Forgejo's own certificate for `git.lokilabs.nl` once nothing
-  uses that name (the staging Gatus checks it too).
-- Terraform: the `confetti.ronaldlokers.nl` tunnel rule, and delete its record.
-- Longhorn: move the chart's ingress to the new name and drop the extra one.
+Done. The old hosts, return addresses, authentik providers, Gatus checks and
+Forgejo's `git.lokilabs.nl` certificate are gone.
 
-`*.ronaldlokers.nl` itself stays, for Campfire and staging.
+After merging:
+
+- [ ] `cd terraform && terraform apply`: one tunnel change.
+- [ ] Delete the `confetti.ronaldlokers.nl` record, which was made by hand.
+
+`*.ronaldlokers.nl` itself stays, for Campfire and staging. TrueNAS keeps its name.

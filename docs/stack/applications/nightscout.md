@@ -37,7 +37,7 @@
 
 **Access**:
 - **Staging**: https://nightscout.staging.ronaldlokers.nl
-- **Production**: https://nightscout.ronaldlokers.nl
+- **Production**: https://nightscout.lokilabs.net
 
 **Authentication**:
 - API_SECRET stored in SOPS-encrypted secret
