@@ -22,8 +22,6 @@ spec:
         - protocol: TCP
           port: 2283 # immich-server
         - protocol: TCP
-          port: 80 # ntfy (health check + alert publishing)
-        - protocol: TCP
           port: 3000 # confetti
     - to:
         - ipBlock:
@@ -63,8 +61,7 @@ spec:
     # against the post-DNAT destination, and Traefik's Service maps 80->8000 and
     # 443->8443, so a rule naming 80/443 never matches and every connection is
     # refused. That is why the existing `allow-egress-monitoring` rule
-    # (0.0.0.0/0 on 80/443) does not cover it, and why reaching ntfy on 80 works
-    # — that Service targets port 80, so the port is unchanged by DNAT.
+    # (0.0.0.0/0 on 80/443) does not cover it.
     #
     # This is why Gatus previously could not check the public URLs at all, which
     # the config.yaml comment misattributed to the MetalLB VIP refusing pod

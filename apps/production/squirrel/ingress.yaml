@@ -17,7 +17,7 @@
 # Longhorn and pgAdmin UIs and the campfire-alert-bridge webhook. It works
 # here because *.ronaldlokers.nl resolves to the MetalLB VIP 10.0.40.100 — a
 # private address — and Traefik runs with externalTrafficPolicy: Local, so the
-# LAN client's own source IP survives the hop. Only ntfy is proxied through
+# LAN client's own source IP survives the hop. Only confetti is proxied through
 # Cloudflare; nothing else in this cluster is reachable from the internet at
 # all.
 #

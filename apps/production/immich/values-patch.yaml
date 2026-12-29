@@ -53,7 +53,7 @@ spec:
           #
           # immich.private.ronaldlokers.nl was a second host here until #536,
           # added when immich.ronaldlokers.nl was still proxied and needed a
-          # bypass for large videos. The tunnel publishes ntfy alone now, so both
+          # bypass for large videos. The tunnel publishes confetti alone now, so both
           # names took the same path and one of them was noise.
           hosts:
             - host: immich.ronaldlokers.nl

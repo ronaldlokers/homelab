@@ -86,7 +86,6 @@ RESTART_ALLOW = (
     "linkding/linkding",
     "nightscout/ferretdb",
     "nightscout/nightscout",
-    "ntfy/ntfy",
     "pgadmin/pgadmin4",
     "speedtest/speedtest",
     "tandoor/tandoor",

@@ -5,7 +5,7 @@ metadata:
   namespace: cloudflared
 spec:
   # Two replicas: cloudflared is stateless and each opens its own connections to
-  # the Cloudflare edge, giving HA for the public ntfy/immich path.
+  # the Cloudflare edge, giving HA for the public confetti path.
   replicas: 2
   selector:
     matchLabels:
@@ -42,7 +42,7 @@ spec:
           env:
             # Token-based (remotely-managed) tunnel: cloudflared reads the tunnel
             # token from TUNNEL_TOKEN. Public hostname routing lives in the
-            # Cloudflare Zero Trust dashboard (ntfy/immich -> internal services).
+            # Cloudflare Zero Trust dashboard (kept in terraform/tunnel.tf).
             - name: TUNNEL_TOKEN
               valueFrom:
                 secretKeyRef:
