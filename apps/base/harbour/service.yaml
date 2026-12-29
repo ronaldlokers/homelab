@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: harbour
+spec:
+  ports:
+    - port: 3000
+  selector:
+    app: harbour
+  type: ClusterIP

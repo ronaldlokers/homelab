@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: harbour
+resources:
+  - ../../base/harbour/
+  - harbour-secrets.yaml
+  - network-policy-oidc.yaml
+  - ingress.yaml
+
+# Roll the pod when harbour-secrets or the mirrored pg-role-harbour change.
+patches:
+  - target:
+      kind: Deployment
+      name: harbour
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: harbour
+        annotations:
+          reloader.stakater.com/auto: "true"
+  - path: harbour-oidc-patch.yaml
+
+images:
+  - name: git.lokilabs.net/ronaldlokers/harbour
+    newTag: 0.1.0

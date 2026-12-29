@@ -26,6 +26,7 @@ resources:
   - forgejo
   - gatus
   - glance
+  - harbour
   - immich
   - linkding
   - nightscout

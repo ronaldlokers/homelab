@@ -35,8 +35,10 @@ spec:
               value: "true"
             - name: GITEA__service__DISABLE_REGISTRATION
               value: "true"
+            # Public repositories and packages are readable without signing in.
+            # Packages follow their owner's visibility, not the repository's.
             - name: GITEA__service__REQUIRE_SIGNIN_VIEW
-              value: "true"
+              value: "false"
             # HTTPS only for now. SSH needs its own LoadBalancer port.
             - name: GITEA__server__DISABLE_SSH
               value: "true"
