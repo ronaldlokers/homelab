@@ -17,6 +17,17 @@ spec:
                 name: speedtest
                 port:
                   number: 80
+    - host: speedtest.lokilabs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: speedtest
+                port:
+                  number: 80
   tls:
     - hosts:
         - speedtest.ronaldlokers.nl
+        - speedtest.lokilabs.net

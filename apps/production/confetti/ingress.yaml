@@ -9,8 +9,19 @@ spec:
   tls:
     - hosts:
         - confetti.ronaldlokers.nl
+        - confetti.lokilabs.net
   rules:
     - host: confetti.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: confetti
+                port:
+                  number: 3000
+            path: /
+            pathType: Prefix
+    - host: confetti.lokilabs.net
       http:
         paths:
           - backend:

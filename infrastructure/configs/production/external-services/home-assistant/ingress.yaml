@@ -21,6 +21,17 @@ spec:
                 name: home-assistant
                 port:
                   name: http
+    - host: ha.lokilabs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: home-assistant
+                port:
+                  name: http
   tls:
     - hosts:
         - ha.ronaldlokers.nl
+        - ha.lokilabs.net

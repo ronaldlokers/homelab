@@ -17,6 +17,17 @@ spec:
                 name: commafeed
                 port:
                   number: 8082
+    - host: commafeed.lokilabs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: commafeed
+                port:
+                  number: 8082
   tls:
     - hosts:
         - commafeed.ronaldlokers.nl
+        - commafeed.lokilabs.net

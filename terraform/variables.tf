@@ -9,3 +9,9 @@ variable "zone_id" {
   type        = string
   default     = "fe2c1f71db3d91a712fe90eb2b5415a8"
 }
+
+variable "lokilabs_net_zone_id" {
+  description = "Zone id for lokilabs.net"
+  type        = string
+  default     = "9fdbd1cf687e5a988043b99380ee53a7"
+}

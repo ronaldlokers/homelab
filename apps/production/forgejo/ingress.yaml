@@ -10,8 +10,20 @@ spec:
     - hosts:
         - git.lokilabs.nl
       secretName: git-lokilabs-nl-tls
+    - hosts:
+        - git.lokilabs.net
   rules:
     - host: git.lokilabs.nl
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: forgejo
+                port:
+                  name: http
+    - host: git.lokilabs.net
       http:
         paths:
           - path: /

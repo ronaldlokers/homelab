@@ -18,6 +18,17 @@ spec:
                 name: proxmox
                 port:
                   name: https
+    - host: proxmox.lokilabs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: proxmox
+                port:
+                  name: https
   tls:
     - hosts:
         - proxmox.ronaldlokers.nl
+        - proxmox.lokilabs.net

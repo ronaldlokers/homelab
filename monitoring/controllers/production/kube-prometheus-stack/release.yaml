@@ -115,9 +115,11 @@ spec:
           traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd,kube-system-local-network-only@kubernetescrd
         hosts:
           - prometheus.ronaldlokers.nl
+          - prometheus.lokilabs.net
         tls:
           - hosts:
               - prometheus.ronaldlokers.nl
+              - prometheus.lokilabs.net
     grafana:
       # Measured 13m CPU / 467Mi memory.
       resources:
@@ -137,7 +139,7 @@ spec:
       envFromSecret: grafana-oidc
       grafana.ini:
         server:
-          root_url: https://grafana.ronaldlokers.nl
+          root_url: https://grafana.lokilabs.net
         auth.generic_oauth:
           enabled: true
           name: lokilabs
@@ -173,9 +175,11 @@ spec:
           traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd,kube-system-local-network-only@kubernetescrd
         hosts:
           - grafana.ronaldlokers.nl
+          - grafana.lokilabs.net
         tls:
           - hosts:
               - grafana.ronaldlokers.nl
+              - grafana.lokilabs.net
       # Dashboard providers for automatic dashboard provisioning
       dashboardProviders:
         dashboardproviders.yaml:

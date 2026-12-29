@@ -9,7 +9,9 @@ spec:
   tls:
     - hosts:
         - glance.ronaldlokers.nl
+        - glance.lokilabs.net
         - traefik.ronaldlokers.nl
+        - traefik.lokilabs.net
   rules:
     - host: glance.ronaldlokers.nl
       http:
@@ -21,7 +23,27 @@ spec:
                   number: 80
             path: /outpost.goauthentik.io
             pathType: Prefix
+    - host: glance.lokilabs.net
+      http:
+        paths:
+          - backend:
+              service:
+                name: authentik-server
+                port:
+                  number: 80
+            path: /outpost.goauthentik.io
+            pathType: Prefix
     - host: traefik.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: authentik-server
+                port:
+                  number: 80
+            path: /outpost.goauthentik.io
+            pathType: Prefix
+    - host: traefik.lokilabs.net
       http:
         paths:
           - backend:

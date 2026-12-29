@@ -9,8 +9,19 @@ spec:
   tls:
     - hosts:
         - glance.ronaldlokers.nl
+        - glance.lokilabs.net
   rules:
     - host: glance.ronaldlokers.nl
+      http:
+        paths:
+          - backend:
+              service:
+                name: glance
+                port:
+                  number: 8080
+            path: /
+            pathType: Prefix
+    - host: glance.lokilabs.net
       http:
         paths:
           - backend:
