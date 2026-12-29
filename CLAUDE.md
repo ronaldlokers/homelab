@@ -377,7 +377,7 @@ flux resume kustomization <name> --context=production
 - **Production**: ARM64 Raspberry Pi CM5, 16GB RAM per node
 - Resource requests/limits tuned for ARM64 architecture
 - Longhorn storage limited to 512GB NVMe per node
-- Monitor resource usage via Grafana: https://grafana.ronaldlokers.nl
+- Monitor resource usage via Grafana: https://grafana.lokilabs.net
 
 ### Renovate Automation
 

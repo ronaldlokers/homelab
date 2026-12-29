@@ -36,7 +36,7 @@
 - Automatic replica rebuilding when node recovers
 - Replicas spread across nodes for redundancy
 
-**Web UI**: https://longhorn.ronaldlokers.nl
+**Web UI**: https://longhorn.lokilabs.net
 
 **Monitoring**:
 - Prometheus ServiceMonitor enabled
@@ -153,6 +153,6 @@ kubectl get backuptargets -n longhorn-system default -o yaml
 ```
 
 View backups in UI:
-- Navigate to https://longhorn.ronaldlokers.nl
+- Navigate to https://longhorn.lokilabs.net
 - Go to Backup section
 - Verify connection to S3 bucket

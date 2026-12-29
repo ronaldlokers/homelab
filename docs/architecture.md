@@ -131,7 +131,7 @@ Dependencies are enforced through Kustomization `dependsOn` fields, and every Ku
 - **Type**: Distributed block storage
 - **Hardware**: 512GB NVMe SSD on each Raspberry Pi node
 - **Replication**: 3 replicas across all three nodes
-- **Management UI**: https://longhorn.ronaldlokers.nl
+- **Management UI**: https://longhorn.lokilabs.net
 
 **Features**:
 - Automatic data replication for high availability
@@ -200,11 +200,11 @@ The k3d load balancer distributes traffic internally to pods.
 #### Production (3-node HA with MetalLB)
 
 DNS records point to a single virtual IP provided by MetalLB:
-- `linkding.ronaldlokers.nl` → 10.0.40.100
-- `longhorn.ronaldlokers.nl` → 10.0.40.100
-- `glance.ronaldlokers.nl` → 10.0.40.100
-- `traefik.ronaldlokers.nl` → 10.0.40.100
-- `grafana.ronaldlokers.nl` → 10.0.40.100
+- `linkding.lokilabs.net` → 10.0.40.100
+- `longhorn.lokilabs.net` → 10.0.40.100
+- `glance.lokilabs.net` → 10.0.40.100
+- `traefik.lokilabs.net` → 10.0.40.100
+- `grafana.lokilabs.net` → 10.0.40.100
 
 MetalLB provides a single stable IP address with automatic failover:
 - **Load Balancer VIP**: 10.0.40.100
@@ -474,6 +474,6 @@ See [Loki + Alloy documentation](../stack/monitoring/loki-alloy.md) for details.
 
 **Access**:
 - Staging: https://grafana.staging.ronaldlokers.nl
-- Production: https://grafana.ronaldlokers.nl
+- Production: https://grafana.lokilabs.net
 
 Grafana admin credentials are auto-generated and stored in the `kube-prometheus-stack-grafana` secret.

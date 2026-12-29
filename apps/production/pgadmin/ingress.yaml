@@ -8,19 +8,8 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - pgadmin.ronaldlokers.nl
         - pgadmin.lokilabs.net
   rules:
-    - host: pgadmin.ronaldlokers.nl
-      http:
-        paths:
-          - backend:
-              service:
-                name: pgadmin4
-                port:
-                  number: 80
-            path: /
-            pathType: Prefix
     - host: pgadmin.lokilabs.net
       http:
         paths:

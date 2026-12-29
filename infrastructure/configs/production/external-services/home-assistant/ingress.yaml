@@ -11,16 +11,6 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: ha.ronaldlokers.nl
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: home-assistant
-                port:
-                  name: http
     - host: ha.lokilabs.net
       http:
         paths:
@@ -33,5 +23,4 @@ spec:
                   name: http
   tls:
     - hosts:
-        - ha.ronaldlokers.nl
         - ha.lokilabs.net

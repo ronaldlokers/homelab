@@ -125,7 +125,7 @@ endpoints:
   # shows up on the screen, in words, which is where it is meant to.
   - name: squirrel
     group: homelab
-    url: "https://squirrel.ronaldlokers.nl/manifest.webmanifest"
+    url: "https://squirrel.lokilabs.net/manifest.webmanifest"
     interval: 60s
     conditions:
       - "[STATUS] == 200"
@@ -135,7 +135,7 @@ endpoints:
       - type: custom
   - name: commafeed
     group: homelab
-    url: "https://commafeed.ronaldlokers.nl"
+    url: "https://commafeed.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -144,7 +144,7 @@ endpoints:
       - type: custom
   - name: immich
     group: homelab
-    url: "https://immich.ronaldlokers.nl/api/server/ping"
+    url: "https://immich.lokilabs.net/api/server/ping"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -153,7 +153,7 @@ endpoints:
       - type: custom
   - name: confetti
     group: homelab
-    url: "https://confetti.ronaldlokers.nl/api/health"
+    url: "https://confetti.lokilabs.net/api/health"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -162,7 +162,7 @@ endpoints:
       - type: custom
   - name: forgejo
     group: homelab
-    url: "https://git.lokilabs.nl/api/healthz"
+    url: "https://git.lokilabs.net/api/healthz"
     interval: 60s
     conditions:
       - "[STATUS] == 200"
@@ -171,7 +171,7 @@ endpoints:
       - type: custom
   - name: linkding
     group: homelab
-    url: "https://linkding.ronaldlokers.nl"
+    url: "https://linkding.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -180,7 +180,7 @@ endpoints:
       - type: custom
   - name: tandoor
     group: homelab
-    url: "https://tandoor.ronaldlokers.nl"
+    url: "https://tandoor.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -192,7 +192,7 @@ endpoints:
   # thing a root check would prove either way.
   - name: searxng
     group: homelab
-    url: "https://searxng.ronaldlokers.nl/healthz"
+    url: "https://searxng.lokilabs.net/healthz"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -201,7 +201,7 @@ endpoints:
       - type: custom
   - name: nightscout
     group: homelab
-    url: "https://nightscout.ronaldlokers.nl"
+    url: "https://nightscout.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -210,7 +210,7 @@ endpoints:
       - type: custom
   - name: speedtest
     group: homelab
-    url: "https://speedtest.ronaldlokers.nl"
+    url: "https://speedtest.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -233,7 +233,7 @@ endpoints:
       - type: custom
   - name: gatus
     group: homelab
-    url: "https://gatus.ronaldlokers.nl"
+    url: "https://gatus.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] < 400"
@@ -247,7 +247,7 @@ endpoints:
   # the LAN restriction is still in force.
   - name: longhorn
     group: homelab-lan-only
-    url: "https://longhorn.ronaldlokers.nl"
+    url: "https://longhorn.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] == 403"
@@ -256,7 +256,7 @@ endpoints:
       - type: custom
   - name: pgadmin
     group: homelab-lan-only
-    url: "https://pgadmin.ronaldlokers.nl"
+    url: "https://pgadmin.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] == 403"
@@ -265,7 +265,7 @@ endpoints:
       - type: custom
   - name: prometheus
     group: homelab-lan-only
-    url: "https://prometheus.ronaldlokers.nl"
+    url: "https://prometheus.lokilabs.net"
     interval: 60s
     conditions:
       - "[STATUS] == 403"
@@ -281,7 +281,7 @@ endpoints:
       - "[CERTIFICATE_EXPIRATION] > 240h"
     alerts:
       - type: custom
-  # Checked at the backend host directly: ha.ronaldlokers.nl is LAN-only, so a
+  # Checked at the backend host directly: ha.lokilabs.net is LAN-only, so a
   # pod gets 403. manifest.json needs no token, and the name in the body proves
   # it is Home Assistant answering. Replaces the start/stop automations in Home
   # Assistant, which could not report a crash or power loss.

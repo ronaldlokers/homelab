@@ -20,4 +20,4 @@ spec:
               # the API in-cluster. Django answers 400 DisallowedHost for any
               # Host not listed — not 404, not 403 — so a missing entry reads
               # as a broken URL rather than a rejected hostname.
-              value: "tandoor.lokilabs.net,tandoor.ronaldlokers.nl,tandoor.tandoor.svc.cluster.local,localhost"
+              value: "tandoor.lokilabs.net,tandoor.tandoor.svc.cluster.local,localhost"

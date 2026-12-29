@@ -8,19 +8,8 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - linkding.ronaldlokers.nl
         - linkding.lokilabs.net
   rules:
-    - host: linkding.ronaldlokers.nl
-      http:
-        paths:
-          - backend:
-              service:
-                name: linkding
-                port:
-                  number: 9090
-            path: /
-            pathType: Prefix
     - host: linkding.lokilabs.net
       http:
         paths:

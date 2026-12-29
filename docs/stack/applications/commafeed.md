@@ -21,4 +21,4 @@
 
 **Access**:
 - **Staging**: https://commafeed.staging.ronaldlokers.nl
-- **Production**: https://commafeed.ronaldlokers.nl
+- **Production**: https://commafeed.lokilabs.net

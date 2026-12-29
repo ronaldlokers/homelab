@@ -53,7 +53,7 @@ spec:
     ingress:
       enabled: true
       ingressClassName: traefik
-      host: longhorn.ronaldlokers.nl
+      host: longhorn.lokilabs.net
       tls: true
       tlsSecret: longhorn-tls
       annotations:

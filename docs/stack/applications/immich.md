@@ -30,7 +30,7 @@
 
 **Access**:
 - **Staging**: https://immich.staging.ronaldlokers.nl
-- **Production**: https://immich.ronaldlokers.nl
+- **Production**: https://immich.lokilabs.net
 
 **Database**:
 - Dedicated PostgreSQL cluster (`immich-cluster`) with 3 instances for HA

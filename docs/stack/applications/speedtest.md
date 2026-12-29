@@ -8,4 +8,4 @@
 - No staging deployment.
 
 **Access**:
-- **Production**: https://speedtest.ronaldlokers.nl
+- **Production**: https://speedtest.lokilabs.net

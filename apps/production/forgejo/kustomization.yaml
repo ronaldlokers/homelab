@@ -4,7 +4,6 @@ namespace: forgejo
 resources:
   - ../../base/forgejo/
   - forgejo-secret.yaml
-  - certificate.yaml
   - ingress.yaml
   - forgejo-oidc-secret.yaml
   - forgejo-signing-secret.yaml

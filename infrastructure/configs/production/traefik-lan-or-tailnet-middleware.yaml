@@ -8,7 +8,7 @@
 # therefore do nothing at all; the pod network is what actually shows up.
 #
 # Verified rather than assumed: a request from inside the router pod to
-# https://squirrel.ronaldlokers.nl/pile is refused by local-network-only, which
+# https://squirrel.lokilabs.net/pile is refused by local-network-only, which
 # is exactly what a phone on the tailnet sees.
 #
 # Turning SNAT off (`--snat-subnet-routes=false`) would preserve the real

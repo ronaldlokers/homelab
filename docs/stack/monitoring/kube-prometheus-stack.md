@@ -36,7 +36,7 @@ Dashboards and visualization.
 
 **Access**:
 - **Staging**: https://grafana.staging.ronaldlokers.nl
-- **Production**: https://grafana.ronaldlokers.nl
+- **Production**: https://grafana.lokilabs.net
 
 **Authentication**:
 - Admin credentials auto-generated

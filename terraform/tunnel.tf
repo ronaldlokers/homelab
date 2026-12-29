@@ -14,13 +14,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab_prod" {
 
   config = {
     ingress = [
-      # Confetti is the only service published to the internet, under both names
-      # while the move to lokilabs.net is underway. The old record was made by
-      # hand and is not managed here.
-      {
-        hostname = "confetti.ronaldlokers.nl"
-        service  = "http://confetti.confetti.svc:3000"
-      },
+      # Confetti is the only service published to the internet.
       {
         hostname = "confetti.lokilabs.net"
         service  = "http://confetti.confetti.svc:3000"
