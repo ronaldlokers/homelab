@@ -148,61 +148,25 @@ spec:
     recovery:
       source: clusterBackup
 
-  # Equals backup.barmanObjectStore.destinationPath below, so a recovered
-  # cluster continues the same timeline. immich-cluster keeps them separate.
-  #
-  # Moved off production-2026-03/ only after #392 put a base backup on the new
-  # prefix — pointing recovery at an empty prefix would make a rebuild fail,
-  # and a rebuild is exactly when nobody is watching. The old prefix still
-  # holds history from March to 2026-08-08 and is retained as a manual restore
-  # source until it ages past the 7d retention promise, then deleted per step 4
-  # of the disaster-recovery runbook.
+  # Read from the same existing B2 prefix and server name used for archiving.
+  # Keep the older production-2026-03/ history as a separate manual restore
+  # source; the disaster-recovery runbook covers its eventual cleanup.
   externalClusters:
     - name: clusterBackup
-      barmanObjectStore:
-        destinationPath: "s3://homelab-postgres-backups/production-2026-08-postgres/"
-        serverName: postgres-cluster
-        endpointURL: "https://s3.eu-central-003.backblazeb2.com"
-        s3Credentials:
-          accessKeyId:
-            name: b2-credentials
-            key: ACCESS_KEY_ID
-          secretAccessKey:
-            name: b2-credentials
-            key: ACCESS_SECRET_KEY
-        wal:
-          maxParallel: 8
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: postgres-store
+          serverName: postgres-cluster
 
   storage:
     size: 30Gi
     storageClass: longhorn
     resizeInUseVolumes: true
 
-  backup:
-    retentionPolicy: "7d"
-    barmanObjectStore:
-      # Own prefix, as every other cluster already has. production-2026-03/ had
-      # accumulated 3,312 live objects behind 12,276 versions and 9,008 delete
-      # markers — the bucket is versioned, so each retention delete leaves both
-      # — and listing it took 71s against 3.6s for a per-cluster prefix. The
-      # metrics collector reads that catalogue, could not finish, and reported
-      # last_available_backup_timestamp as 0, firing PostgreSQLBackupNeverTaken
-      # on a cluster whose backups were fine (#391).
-      #
-      # externalClusters below still points at the old prefix on purpose: it is
-      # where every existing base backup lives, and it stays the recovery
-      # source until a base backup exists here. Moving it is a separate change.
-      destinationPath: "s3://homelab-postgres-backups/production-2026-08-postgres/"
-      endpointURL: "https://s3.eu-central-003.backblazeb2.com"
-      s3Credentials:
-        accessKeyId:
-          name: b2-credentials
-          key: ACCESS_KEY_ID
-        secretAccessKey:
-          name: b2-credentials
-          key: ACCESS_SECRET_KEY
-      wal:
-        compression: gzip
-      data:
-        compression: gzip
-        jobs: 2
+  # The plugin takes over WAL archiving; CNPG cannot run both archivers.
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: postgres-store

@@ -28,7 +28,9 @@ set -euo pipefail
 #                             clusters/*/flux-system/gotk-components.yaml, which
 #                             `flux bootstrap` vendors — they are not authored
 #                             here, so schema-checking them buys nothing.
-ALLOWED_SKIP_KINDS=("Secret" "CustomResourceDefinition")
+#   IngressRoute              CRDs-catalog has no schema for Traefik's
+#                             traefik.io/v1alpha1 IngressRoute.
+ALLOWED_SKIP_KINDS=("Secret" "CustomResourceDefinition" "IngressRoute")
 
 SCHEMA_FLUX=/tmp/flux-crd-schemas
 SCHEMA_K8S=/tmp/k8s-json-schemas
