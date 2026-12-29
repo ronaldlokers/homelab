@@ -20,6 +20,17 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) registryUrl=(?<registryUrl>\\S+)\\s+value: \"(?<currentValue>[^\"]+)\""
       ]
+    },
+    {
+      "description": "The Forgejo runner is installed by a script inside its VM, not by Flux. Merging a bump changes nothing until install.sh is run there again.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^scripts/forgejo-runner/install\\.sh$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) registryUrl=(?<registryUrl>\\S+)\\s+RUNNER_VERSION=(?<currentValue>\\S+)"
+      ],
+      "extractVersionTemplate": "^v(?<version>.*)$"
     }
   ],
   "packageRules": [
