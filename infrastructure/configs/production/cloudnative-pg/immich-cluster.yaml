@@ -16,6 +16,7 @@ spec:
       reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
       reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "immich"
   instances: 3
+  primaryUpdateMethod: switchover
   # Applications are useless until this is serving, and an app whose database
   # is down crash-loops and adds load while achieving nothing. Ranked above
   # applications, below the operator that manages it.
