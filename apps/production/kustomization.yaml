@@ -27,6 +27,7 @@ resources:
   - gatus
   - glance
   - harbour
+  - pricebuddy
   - immich
   - linkding
   - nightscout

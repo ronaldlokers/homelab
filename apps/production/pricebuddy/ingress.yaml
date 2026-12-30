@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pricebuddy
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - pricebuddy.lokilabs.net
+  rules:
+    - host: pricebuddy.lokilabs.net
+      http:
+        paths:
+          - backend:
+              service:
+                name: pricebuddy
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix

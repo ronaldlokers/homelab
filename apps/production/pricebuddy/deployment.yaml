@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pricebuddy
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pricebuddy
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: pricebuddy
+  template:
+    metadata:
+      labels:
+        app: pricebuddy
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: pricebuddy
+          image: jez500/pricebuddy:v1.1.7
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            tcpSocket:
+              port: 80
+          envFrom:
+            - secretRef:
+                name: pricebuddy
+          env:
+            - name: APP_URL
+              value: https://pricebuddy.lokilabs.net
+            - name: DB_CONNECTION
+              value: pgsql
+            - name: DB_HOST
+              value: postgres-cluster-rw.database.svc.cluster.local
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_DATABASE
+              value: pricebuddy
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pg-role-pricebuddy
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-role-pricebuddy
+                  key: password
+            - name: OIDC_ENABLED
+              value: "true"
+            - name: OIDC_LABEL
+              value: Authentik
+            - name: OIDC_ISSUER_URL
+              value: https://login.lokilabs.net/application/o/pricebuddy-production/
+            - name: OIDC_CLIENT_ID
+              value: pricebuddy
+            - name: OIDC_AUTO_REGISTER
+              value: "true"
+            - name: OIDC_LINK_BY_EMAIL
+              value: "true"
+          volumeMounts:
+            - name: storage
+              mountPath: /app/storage
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+      volumes:
+        - name: storage
+          persistentVolumeClaim:
+            claimName: pricebuddy

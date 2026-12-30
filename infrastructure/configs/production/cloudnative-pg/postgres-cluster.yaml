@@ -96,6 +96,11 @@ spec:
         login: true
         passwordSecret:
           name: pg-role-harbour
+      - name: pricebuddy
+        ensure: present
+        login: true
+        passwordSecret:
+          name: pg-role-pricebuddy
 
   priorityClassName: homelab-database
   postgresUID: 999
