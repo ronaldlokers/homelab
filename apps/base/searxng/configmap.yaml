@@ -49,6 +49,8 @@ data:
       image_proxy: true
 
     search:
+      # PriceBuddy requests JSON when searching for product URLs.
+      formats: [html, json]
       # Favicons resolve via DuckDuckGo and are cached in /var/cache/searxng.
       # Upstream leaves this off because a public instance would proxy the
       # lookups for everyone.
