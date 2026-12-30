@@ -1,0 +1,15 @@
+# Uploaded photos and files. Postgres holds only the reference, so restoring
+# Harbour takes this volume as well as the database. It is backed up through
+# Longhorn's `default` recurring-job group, like every volume in production
+# (infrastructure/controllers/production/longhorn/recurring-jobs.yaml).
+# storageClassName is set per overlay.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: harbour-files
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi

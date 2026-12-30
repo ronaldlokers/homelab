@@ -20,6 +20,9 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        # Makes the files volume writable for that group; the server refuses
+        # to start otherwise.
+        fsGroup: 1000
       containers:
         - name: harbour
           image: git.lokilabs.net/ronaldlokers/harbour
@@ -54,6 +57,10 @@ spec:
               exec node .output/server/index.mjs
           securityContext:
             allowPrivilegeEscalation: false
+          # Uploads land in /app/data/files.
+          volumeMounts:
+            - name: files
+              mountPath: /app/data
           # Migrations run at boot; liveness waits for this.
           startupProbe:
             httpGet:
@@ -79,4 +86,10 @@ spec:
               memory: 192Mi
             limits:
               cpu: 500m
-              memory: 512Mi
+              # The server plus the largest picture it still decodes comes
+              # close to 512Mi.
+              memory: 768Mi
+      volumes:
+        - name: files
+          persistentVolumeClaim:
+            claimName: harbour-files
