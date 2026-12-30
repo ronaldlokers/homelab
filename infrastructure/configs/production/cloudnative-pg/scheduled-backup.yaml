@@ -41,3 +41,7 @@ spec:
   cluster:
     name: nightscout-cluster
   immediate: true # Take first backup immediately
+  target: primary
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
