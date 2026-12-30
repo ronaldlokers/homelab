@@ -5,6 +5,7 @@ metadata:
   namespace: database
 spec:
   instances: 3
+  primaryUpdateMethod: switchover
 
   # Requests but no limits: without requests these run BestEffort and are
   # evicted first, and a hard memory cap turns a slow query into an OOM kill.
