@@ -12,6 +12,7 @@ resources:
   - ../../base/cloudnative-pg
   - namespace.yaml
   - b2-credentials-secret.yaml
+  - postgres-objectstore.yaml
   - postgres-cluster.yaml
   - postgres-metrics-exporter-grants.yaml
   - nightscout-cluster.yaml
