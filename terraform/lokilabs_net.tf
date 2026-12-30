@@ -15,3 +15,13 @@ resource "cloudflare_zone_setting" "lokilabs_net_always_use_https" {
   setting_id = "always_use_https"
   value      = "on"
 }
+
+# Keep NAS administration reachable when the Kubernetes ingress is down.
+resource "cloudflare_dns_record" "nas_lokilabs_net" {
+  zone_id = var.lokilabs_net_zone_id
+  name    = "nas.lokilabs.net"
+  type    = "A"
+  content = cloudflare_dns_record.truenas.content
+  ttl     = 1
+  proxied = false
+}
