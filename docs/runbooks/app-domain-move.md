@@ -40,7 +40,7 @@ After merging:
 - [ ] `cd terraform && terraform apply`: one tunnel change.
 - [ ] Delete the `confetti.ronaldlokers.nl` record, which was made by hand.
 
-`*.ronaldlokers.nl` itself stays, for Campfire and staging. TrueNAS keeps its name.
+`*.ronaldlokers.nl` itself stays, for Campfire and staging. TrueNAS keeps `truenas.ronaldlokers.nl` for Immich NFS and direct access. The new `nas.lokilabs.net` record points to the same NAS, outside the cluster.
 
 ## Staging
 
