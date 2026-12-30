@@ -1,0 +1,25 @@
+# Keep Immich's existing prefix and server name. The in-tree retention policy
+# was 7d.
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: immich-store
+  namespace: database
+spec:
+  retentionPolicy: "7d"
+  configuration:
+    destinationPath: "s3://homelab-postgres-backups/production-2026-09-immich/"
+    endpointURL: "https://s3.eu-central-003.backblazeb2.com"
+    s3Credentials:
+      accessKeyId:
+        name: b2-credentials
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: b2-credentials
+        key: ACCESS_SECRET_KEY
+    wal:
+      maxParallel: 8
+      compression: gzip
+    data:
+      compression: gzip
+      jobs: 2
