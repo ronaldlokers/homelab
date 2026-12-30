@@ -40,8 +40,6 @@ spec:
           env:
             - name: APP_URL
               value: https://pricebuddy.lokilabs.net
-            - name: APP_USER_EMAIL
-              value: admin@pricebuddy.invalid
             - name: DB_CONNECTION
               value: pgsql
             - name: DB_HOST
@@ -71,7 +69,7 @@ spec:
             - name: OIDC_AUTO_REGISTER
               value: "true"
             - name: OIDC_LINK_BY_EMAIL
-              value: "false"
+              value: "true"
           volumeMounts:
             - name: storage
               mountPath: /app/storage
