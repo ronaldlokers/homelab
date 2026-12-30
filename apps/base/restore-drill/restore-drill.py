@@ -147,10 +147,13 @@ def clusters(ctx):
         source = (spec.get("bootstrap") or {}).get("recovery", {}).get("source")
         ext = next((e for e in spec.get("externalClusters", []) if e["name"] == source), None)
         store = (ext or {}).get("barmanObjectStore")
-        if not store:
-            # The plugin spells this differently; when production moves to it,
-            # this is the branch that has to learn the other spelling.
-            print(f"  skip {name}: no barmanObjectStore on its recovery source")
+        plugin = (ext or {}).get("plugin") or {}
+        is_barman_plugin = (
+            plugin.get("name") == "barman-cloud.cloudnative-pg.io"
+            and bool((plugin.get("parameters") or {}).get("barmanObjectName"))
+        )
+        if not store and not is_barman_plugin:
+            print(f"  skip {name}: no supported Barman recovery source")
             continue
         yield name, spec, source
 
@@ -197,15 +200,15 @@ def drill_manifest(source_spec, source_name, name, target_time=None):
     than by listing what to keep: every run that listed what to keep found
     another field it had not thought of.
 
-    STRIPPED is the whole of the safety argument, and `backup` is the line that
-    matters. A restored cluster that archives writes WAL into the prefix it just
-    restored from, under the same serverName, and corrupts the catalogue of the
-    thing being proved. The assertion below is deliberately redundant with the
-    removal: this is the one mistake in this program that would be worse than
-    not having it at all.
+    STRIPPED is the whole of the safety argument. A restored cluster that
+    archives writes WAL into the prefix it just restored from, under the same
+    serverName, and corrupts the catalogue of the thing being proved. The
+    guard below is deliberately redundant with the removal: this is the
+    one mistake in this program that would be worse than not having it at all.
     """
     STRIPPED = (
         "backup",            # never, on pain of corrupting the source
+        "plugins",           # keep recovery source, remove live archiving
         "replica",           # a designated-primary drill would follow a live cluster
         "affinity",          # written for three instances across three nodes
         "topologySpreadConstraints",
@@ -239,10 +242,9 @@ def drill_manifest(source_spec, source_name, name, target_time=None):
             "targetTime": target_time.isoformat(sep=" ", timespec="seconds"),
         }
 
-    # Belt and braces, and worth the two lines: if a future field ever carries
-    # archiving back in under another name, this is the last thing between the
-    # rehearsal and the disaster.
-    if "backup" in spec:
+    # Keep both backup mechanisms out of the scratch cluster; externalClusters
+    # retains the source-only recovery plugin needed to restore from the archive.
+    if "backup" in spec or "plugins" in spec:
         raise RuntimeError("refusing to create a drill cluster that would archive")
 
     return {
