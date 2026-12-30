@@ -20,6 +20,15 @@ patches:
         annotations:
           reloader.stakater.com/auto: "true"
   - path: harbour-oidc-patch.yaml
+  # Production annotates two StorageClasses as default, so state it. Longhorn
+  # because it is backed up: an uploaded file exists nowhere but this volume.
+  - target:
+      kind: PersistentVolumeClaim
+      name: harbour-files
+    patch: |
+      - op: add
+        path: /spec/storageClassName
+        value: longhorn
 
 images:
   - name: git.lokilabs.net/ronaldlokers/harbour
