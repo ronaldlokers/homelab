@@ -80,19 +80,11 @@ spec:
 
   externalClusters:
     - name: clusterBackup
-      barmanObjectStore:
-        destinationPath: "s3://homelab-postgres-backups/production-2026-09-immich/"
-        serverName: immich-cluster
-        endpointURL: "https://s3.eu-central-003.backblazeb2.com"
-        s3Credentials:
-          accessKeyId:
-            name: b2-credentials
-            key: ACCESS_KEY_ID
-          secretAccessKey:
-            name: b2-credentials
-            key: ACCESS_SECRET_KEY
-        wal:
-          maxParallel: 8
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: immich-store
+          serverName: immich-cluster
 
   # 20Gi, down from 50Gi. CNPG refuses to shrink storage in place, so this only
   # takes effect by deleting the cluster and letting it restore — which is why
@@ -101,23 +93,9 @@ spec:
     size: 20Gi
     storageClass: longhorn
 
-  backup:
-    retentionPolicy: "7d"
-    barmanObjectStore:
-      # Archive to a NEW timeline, distinct from the recovery source above, so
-      # a recovered cluster starts a clean WAL history (avoids the
-      # "Expected empty archive" collision). Bump this suffix on each DR.
-      destinationPath: "s3://homelab-postgres-backups/production-2026-09-immich/"
-      endpointURL: "https://s3.eu-central-003.backblazeb2.com"
-      s3Credentials:
-        accessKeyId:
-          name: b2-credentials
-          key: ACCESS_KEY_ID
-        secretAccessKey:
-          name: b2-credentials
-          key: ACCESS_SECRET_KEY
-      wal:
-        compression: gzip
-      data:
-        compression: gzip
-        jobs: 2
+  # The plugin takes over WAL archiving; CNPG cannot run both archivers.
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: immich-store
