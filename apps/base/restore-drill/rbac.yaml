@@ -21,6 +21,14 @@ rules:
   - apiGroups: ["postgresql.cnpg.io"]
     resources: [clusters]
     verbs: [get, list, create]
+  # Read only the three schedules whose last run anchors each PITR target.
+  - apiGroups: ["postgresql.cnpg.io"]
+    resources: [scheduledbackups]
+    verbs: [get]
+    resourceNames:
+      - immich-cluster-daily-backup
+      - nightscout-cluster-daily-backup
+      - postgres-cluster-daily-backup
   # Deletion is restricted by name, and that is the guard that matters.
   #
   # RBAC cannot limit `create` by name, so the drill could in principle create
