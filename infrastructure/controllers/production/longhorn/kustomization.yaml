@@ -6,6 +6,7 @@ resources:
   - s3-secret.yaml
   - rustfs-test-target.yaml
   - rustfs-test.yaml
+  - rustfs-restore.yaml
   - rustfs-test-secret.yaml
   - release.yaml
   - recurring-jobs.yaml
