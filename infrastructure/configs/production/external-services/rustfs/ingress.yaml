@@ -1,0 +1,26 @@
+# HTTPS in front of RustFS's S3 API, so Loki and Longhorn get a trusted
+# cert without needing one installed on the NAS itself (HL-23). LAN only:
+# no reason to expose backup/log storage to the internet.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rustfs
+  namespace: external-services
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd,kube-system-local-network-only@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: s3.lokilabs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rustfs
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - s3.lokilabs.net
