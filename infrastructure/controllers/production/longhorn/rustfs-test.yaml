@@ -11,6 +11,21 @@ spec:
   concurrency: 1
   groups: ["hl23-rustfs-test"]
 ---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-rustfs-test
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+parameters:
+  numberOfReplicas: "2"
+  staleReplicaTimeout: "2880"
+  fsType: ext4
+  backupTargetName: rustfs-hl23-test
+  recurringJobSelector: '[{"name":"hl23-rustfs-test","isGroup":true}]'
+---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -18,7 +33,7 @@ metadata:
   namespace: longhorn-system
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: longhorn
+  storageClassName: longhorn-rustfs-test
   resources:
     requests:
       storage: 1Gi
@@ -41,16 +56,3 @@ spec:
     - name: data
       persistentVolumeClaim:
         claimName: hl23-rustfs-test
----
-apiVersion: longhorn.io/v1beta2
-kind: Volume
-metadata:
-  name: hl23-rustfs-restore
-  namespace: longhorn-system
-spec:
-  size: "1073741824"
-  numberOfReplicas: 2
-  frontend: blockdev
-  fromBackup: ""
-  backupTargetName: rustfs-hl23-test
-  accessMode: rwo
