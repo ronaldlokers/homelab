@@ -22,3 +22,22 @@ spec:
                 secretKeyRef:
                   name: harbour-secrets
                   key: HARBOUR_OIDC_CLIENT_SECRET
+            # Renews each sign-in about once a day, and ends it when authentik
+            # refuses or the person has left the group. authentik renews for
+            # anyone still active, so the group has to be checked here too.
+            - name: HARBOUR_OIDC_RENEW
+              value: "true"
+            - name: HARBOUR_OIDC_GROUP
+              value: harbour
+            # Push notifications. Changing the pair silences every device
+            # until its owner turns notifications on again.
+            - name: HARBOUR_VAPID_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: harbour-secrets
+                  key: HARBOUR_VAPID_PUBLIC_KEY
+            - name: HARBOUR_VAPID_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: harbour-secrets
+                  key: HARBOUR_VAPID_PRIVATE_KEY
