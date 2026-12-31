@@ -4,6 +4,9 @@ resources:
   - namespace.yaml
   - repository.yaml
   - s3-secret.yaml
+  - rustfs-test-target.yaml
+  - rustfs-test.yaml
+  - rustfs-test-secret.yaml
   - release.yaml
   - recurring-jobs.yaml
   - longhorn-node-kube-srv-1.yaml

@@ -1,0 +1,9 @@
+apiVersion: longhorn.io/v1beta2
+kind: BackupTarget
+metadata:
+  name: rustfs-hl23-test
+  namespace: longhorn-system
+spec:
+  backupTargetURL: s3://hl23-longhorn@us-east-1/
+  credentialSecret: rustfs-test-secret
+  pollInterval: 5m0s
