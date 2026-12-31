@@ -5,6 +5,9 @@ resources:
   - repository.yaml
   - s3-secret.yaml
   - rustfs-test-target.yaml
+  - replacement-test-secret.yaml
+  - replacement-test-target.yaml
+  - replacement-test.yaml
   - rustfs-test.yaml
   - rustfs-restore.yaml
   - rustfs-gc-restore.yaml
