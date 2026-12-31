@@ -79,3 +79,30 @@ spec:
       ports:
         - protocol: TCP
           port: 5432
+---
+# Push notifications go to the browser makers' push services (Google, Apple,
+# Mozilla, Microsoft), whose addresses cannot be listed. The server calls the
+# address a browser hands it, so private ranges stay shut.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-push-egress
+  namespace: harbour
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 169.254.0.0/16
+              - 127.0.0.0/8
+              - 100.64.0.0/10
+      ports:
+        - protocol: TCP
+          port: 443
