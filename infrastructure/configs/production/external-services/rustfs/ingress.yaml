@@ -1,13 +1,20 @@
 # HTTPS in front of RustFS's S3 API, so Loki and Longhorn get a trusted
-# cert without needing one installed on the NAS itself (HL-23). LAN only:
-# no reason to expose backup/log storage to the internet.
+# cert without needing one installed on the NAS itself (HL-23).
+#
+# No local-network-only middleware here, unlike other external-services
+# ingresses: Traefik's externalTrafficPolicy is Local, so in-cluster pods
+# (Loki, Longhorn) keep their pod-network source IP when they hairpin
+# through this ingress, which falls outside that middleware's LAN-only
+# allowlist and gets denied. The DNS record is unproxied and points at an
+# RFC1918 address unreachable from the internet, so this stays off the
+# public internet without it.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: rustfs
   namespace: external-services
   annotations:
-    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd,kube-system-local-network-only@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
