@@ -5,3 +5,4 @@ resources:
   - service.yaml
   - endpoints.yaml
   - ingress.yaml
+  - serverstransport.yaml

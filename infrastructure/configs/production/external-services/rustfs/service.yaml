@@ -3,6 +3,9 @@ kind: Service
 metadata:
   name: rustfs
   namespace: external-services
+  annotations:
+    traefik.ingress.kubernetes.io/service.serversscheme: https
+    traefik.ingress.kubernetes.io/service.serverstransport: external-services-rustfs-insecure@kubernetescrd
 spec:
   ports:
     - name: http

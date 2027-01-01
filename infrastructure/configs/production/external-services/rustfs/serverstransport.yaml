@@ -1,0 +1,11 @@
+# RustFS's S3 port is TLS-only with a self-signed cert (the thing HL-16/HL-23
+# are working around for clients outside the cluster). Traefik's hop to the
+# backend needs the same treatment: speak TLS, don't try to verify a cert
+# nothing issued it trust for.
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: rustfs-insecure
+  namespace: external-services
+spec:
+  insecureSkipVerify: true
