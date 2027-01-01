@@ -54,10 +54,10 @@ spec:
           ruler: loki-production
           admin: loki-production
         s3:
-          endpoint: http://10.0.40.10:9000
+          endpoint: https://s3.lokilabs.net
           region: us-east-1
           s3ForcePathStyle: true
-          insecure: true
+          insecure: false
 
     # Chart defaults reserve 9830Mi and 1229Mi for the two memcached caches —
     # together 11Gi, about 23% of this 48Gi cluster, for log caching. That
